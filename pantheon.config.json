@@ -7,12 +7,36 @@
             ]
         },
         {
-            "group": "Mekhane",
+            "group": "Pantheon",
             "packages": [
-                "Mekhane",
-                "Mekhane.AspNet",
-                "Mekhane.DependencyInjection",
-                "Mekhane.Discovery"
+                "Pantheon",
+                "Pantheon.AspNet",
+                "Pantheon.AspNet.Blazor",
+                "Pantheon.Discovery"
+            ]
+        },
+        {
+            "group": "Pantheon",
+            "packages": [
+                "Pantheon.Data",
+                "Pantheon.Data.Sqlite",
+                "Pantheon.Data.PostgreSQL"
+            ]
+        },
+        {
+            "group": "Pantheon",
+            "packages": [
+                "Pantheon.Caching",
+                "Pantheon.Caching.InMemory",
+                "Pantheon.Caching.Redis",
+                "Pantheon.Caching.Hybrid"
+            ]
+        },
+        {
+            "group": "Pantheon",
+            "packages": [
+                "Pantheon.Logging",
+                "Pantheon.Logging.Sentry"
             ]
         }
     ]

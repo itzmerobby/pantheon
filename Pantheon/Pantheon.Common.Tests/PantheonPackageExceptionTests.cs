@@ -8,11 +8,11 @@ public sealed class PantheonPackageExceptionTests
     [Fact]
     public void Constructor_StoresMessageAndCodeWithoutAnInnerException()
     {
-        var exception = new PantheonPackageException("A package error occurred.", "MEKHANE000001");
+        var exception = new PantheonPackageException("A package error occurred.", "PANTHEONMOD000001");
 
         Assert.IsAssignableFrom<Exception>(exception);
         Assert.Equal("A package error occurred.", exception.Message);
-        Assert.Equal("MEKHANE000001", exception.Code);
+        Assert.Equal("PANTHEONMOD000001", exception.Code);
         Assert.Null(exception.InnerException);
     }
 
@@ -23,7 +23,7 @@ public sealed class PantheonPackageExceptionTests
 
         var exception = new PantheonPackageException(
             "A user callback failed.",
-            "MEKHANE000002",
+            "PANTHEONMOD000002",
             originalException);
 
         Assert.Same(originalException, exception.InnerException);
@@ -33,11 +33,11 @@ public sealed class PantheonPackageExceptionTests
     [InlineData("")]
     [InlineData("AB000001")]
     [InlineData("ABCDEFGHIJKLM000001")]
-    [InlineData("MEKHANE0")]
-    [InlineData("MEKHANE1000000")]
-    [InlineData("MEKHANE00000X")]
-    [InlineData("MEKHANE+1")]
-    [InlineData("MEKHANE 1")]
+    [InlineData("PANTHEONMOD0")]
+    [InlineData("PANTHEONMOD1000000")]
+    [InlineData("PANTHEONMOD00000X")]
+    [InlineData("PANTHEONMOD+1")]
+    [InlineData("PANTHEONMOD 1")]
     public void Constructor_RejectsInvalidCodes(string code)
     {
         Assert.Throws<ArgumentException>(() => new PantheonPackageException("A package error occurred.", code));
