@@ -1,36 +1,51 @@
 # Pantheon.Logging.Sentry
 
-`Pantheon.Logging.Sentry` adds Sentry logging and initializes the Sentry SDK for
-Pantheon Generic Host applications. When used with ASP.NET Core, it also enables
-Sentry's request integration. The DSN can be supplied from application
-configuration or environment rather than committed to source control.
+`Pantheon.Logging.Sentry` adds Sentry as a logging provider for Pantheon
+applications. When registered with `ModularWebApplicationBuilder`, it also
+configures Sentry's ASP.NET Core request integration.
 
 ```shell
 dotnet add package Pantheon.Logging.Sentry
 ```
 
-For a Generic Host application, provide the DSN from an environment variable
-and configure the logging integration as needed:
+## Configure a web application
+
+Provide the DSN from deployment configuration rather than committing it:
 
 ```csharp
-using Pantheon;
-using Pantheon.DependencyInjection;
-using Pantheon.Logging.Sentry;
 using Microsoft.Extensions.Logging;
+using Pantheon;
+using Pantheon.AspNet;
+using Pantheon.Logging.Sentry;
 
-var builder = DependencyInjectionApplicationBuilder.CreateBuilder(args);
+var builder = ModularWebApplication.CreateBuilder(args);
 var application =
-    new ModularApplication<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>(builder);
+    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
 
 application.AddModule<SentryLoggingModule, SentryLoggingFluentConfiguration>(
     configuration => configuration
         .UseDsn(Environment.GetEnvironmentVariable("SENTRY_DSN")
-            ?? throw new InvalidOperationException("Set the SENTRY_DSN environment variable."))
-        .ConfigureLogging(options => options.MinimumBreadcrumbLevel = LogLevel.Information));
+            ?? throw new InvalidOperationException("Set SENTRY_DSN."))
+        .ConfigureLogging(options =>
+            options.MinimumBreadcrumbLevel = LogLevel.Information)
+        .ConfigureAspNetCore(options =>
+            options.TracesSampleRate = 0.1));
+
+await application.RunAsync();
 ```
 
-For ASP.NET Core, register the module with `ModularWebApplicationBuilder` in
-the same way and use `ConfigureAspNetCore` to set request integration options,
-such as tracing sample rates. See the
-[Sentry .NET ASP.NET Core documentation](https://docs.sentry.io/platforms/dotnet/guides/aspnetcore/)
-for available options and deployment guidance.
+`ConfigureLogging` receives `SentryLoggingOptions`. `ConfigureAspNetCore`
+receives `SentryAspNetCoreOptions`; use it for request integration settings
+such as tracing. The module configures Sentry before the wrapped web
+application is built.
+
+The module also supports Pantheon's general
+`IApplication`/`IApplicationBuilder<IApplication>` logging path. In that
+path, `ConfigureLogging` configures the Sentry logging provider; the
+ASP.NET-specific DSN and request options are applied only when using
+`ModularWebApplicationBuilder`. Configure SDK initialization for a
+non-ASP.NET host using the appropriate Sentry host integration.
+
+Review Sentry's official
+[ASP.NET Core setup and options](https://docs.sentry.io/platforms/dotnet/guides/aspnetcore/)
+for deployment, data handling, and sampling guidance.

@@ -23,8 +23,12 @@ namespace Pantheon
     /// Builds an application once all configuration is in place.
     /// </summary>
     /// <typeparam name="T">The application type this builder produces.</typeparam>
-    public interface IApplicationBuilder<T> where T : class, IApplication
+    public interface IApplicationBuilder<T>
+    where T : class, IApplication
     {
+        /// <summary>The service collection used to configure the application.</summary>
+        IServiceCollection Services { get; }
+
         /// <summary>Creates the application from the current builder state.</summary>
         /// <returns>The built application.</returns>
         public T Build();
@@ -286,6 +290,17 @@ namespace Pantheon
         }
 
         /// <summary>
+        /// Creates and registers a module using its parameterless constructor.
+        /// </summary>
+        /// <typeparam name="TModule">The module type.</typeparam>
+        /// <returns>This application.</returns>
+        public ModularApplication<TApplication, TBuilder> AddModule<TModule>()
+            where TModule : class, IModule<TApplication, TBuilder>, new()
+        {
+            return AddModule(new TModule());
+        }
+
+        /// <summary>
         /// Creates and registers a configurable module after applying the supplied configuration.
         /// </summary>
         /// <typeparam name="TModule">The configurable module type.</typeparam>
@@ -436,103 +451,5 @@ namespace Pantheon
                     exception);
             }
         }
-    }
-}
-
-namespace Pantheon.DependencyInjection
-{
-    /// <summary>
-    /// A Pantheon application backed by the .NET Generic Host.
-    /// </summary>
-    public sealed class DependencyInjectionApplication :
-        IApplication,
-        IHost,
-        IDisposable
-    {
-        /// <summary>Wraps a built Generic Host.</summary>
-        /// <param name="host">The host to wrap.</param>
-        public DependencyInjectionApplication(IHost host)
-        {
-            if (host is null)
-            {
-                throw new PantheonPackageException(
-                    "The generic host cannot be null. Supply a built IHost instance.",
-                    "PANTHEONMOD000017");
-            }
-
-            Host = host;
-        }
-
-        /// <summary>The wrapped Generic Host.</summary>
-        public IHost Host { get; }
-
-        /// <inheritdoc />
-        public IServiceProvider Services => Host.Services;
-
-        /// <inheritdoc />
-        public void Run() => Host.Run();
-
-        /// <inheritdoc />
-        public Task RunAsync(CancellationToken cancellationToken = default) =>
-            Host.RunAsync(cancellationToken);
-
-        /// <inheritdoc />
-        public Task StartAsync(CancellationToken cancellationToken = default) =>
-            Host.StartAsync(cancellationToken);
-
-        /// <inheritdoc />
-        public Task StopAsync(CancellationToken cancellationToken = default) =>
-            Host.StopAsync(cancellationToken);
-
-        /// <inheritdoc />
-        public void Dispose() => Host.Dispose();
-    }
-
-    /// <summary>
-    /// Configures and builds a Generic Host-backed Pantheon application.
-    /// </summary>
-    public sealed class DependencyInjectionApplicationBuilder :
-        IApplicationBuilder<DependencyInjectionApplication>
-    {
-        private readonly HostApplicationBuilder builder;
-
-        /// <summary>Creates a builder around a Generic Host application builder.</summary>
-        /// <param name="builder">The host builder to wrap.</param>
-        public DependencyInjectionApplicationBuilder(HostApplicationBuilder builder)
-        {
-            if (builder is null)
-            {
-                throw new PantheonPackageException(
-                    "The host application builder cannot be null. Supply a HostApplicationBuilder.",
-                    "PANTHEONMOD000018");
-            }
-
-            this.builder = builder;
-        }
-
-        /// <summary>The service collection used to configure the application.</summary>
-        public IServiceCollection Services => builder.Services;
-
-        /// <summary>The wrapped Generic Host application builder.</summary>
-        public HostApplicationBuilder Builder => builder;
-
-        /// <summary>Registers a hosted service as the application's entrypoint.</summary>
-        /// <typeparam name="TEntryPoint">The hosted service to run with the host.</typeparam>
-        /// <returns>This builder.</returns>
-        public DependencyInjectionApplicationBuilder UseEntryPoint<TEntryPoint>()
-            where TEntryPoint : class, IHostedService
-        {
-            Services.AddHostedService<TEntryPoint>();
-            return this;
-        }
-
-        /// <summary>Creates a builder using the standard Generic Host defaults.</summary>
-        /// <param name="args">Command-line arguments for host configuration.</param>
-        /// <returns>A new application builder.</returns>
-        public static DependencyInjectionApplicationBuilder CreateBuilder(string[]? args = null) =>
-            new(Host.CreateApplicationBuilder(args ?? []));
-
-        /// <inheritdoc />
-        public DependencyInjectionApplication Build() => new(builder.Build());
     }
 }

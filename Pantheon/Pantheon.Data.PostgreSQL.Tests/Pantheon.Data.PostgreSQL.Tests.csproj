@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Pantheon.AspNet\Pantheon.AspNet.csproj" />
     <ProjectReference Include="..\Pantheon.Data.PostgreSQL\Pantheon.Data.PostgreSQL.csproj" />
   </ItemGroup>
 </Project>

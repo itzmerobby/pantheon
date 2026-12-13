@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Pantheon;
 using Pantheon.AspNet;
-using Pantheon.DependencyInjection;
 
 namespace Pantheon.Logging
 {
@@ -42,8 +41,8 @@ namespace Pantheon.Logging
     /// </summary>
     public sealed class LoggingModule :
         IConfigurableModule<
-            DependencyInjectionApplication,
-            DependencyInjectionApplicationBuilder,
+            IApplication,
+            IApplicationBuilder<IApplication>,
             LoggingFluentConfiguration>,
         IConfigurableModule<
             ModularWebApplication,
@@ -57,7 +56,7 @@ namespace Pantheon.Logging
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
             builder.Services.AddLogging(logging =>
@@ -67,7 +66,7 @@ namespace Pantheon.Logging
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
 

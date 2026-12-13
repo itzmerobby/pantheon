@@ -1,5 +1,6 @@
 using Xunit;
 using Pantheon.Common;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Pantheon.Tests
 {
@@ -145,6 +146,8 @@ namespace Pantheon.Tests
 
         private sealed class TestApplicationBuilder(List<string> events) : IApplicationBuilder<TestApplication>
         {
+            public IServiceCollection Services { get; } = new ServiceCollection();
+
             public int BuildCount { get; private set; }
 
             public TestApplication? Application { get; private set; }

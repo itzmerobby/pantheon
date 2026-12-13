@@ -4,7 +4,7 @@ using Pantheon.Caching;
 using Pantheon.Caching.Hybrid;
 using Pantheon.Caching.InMemory;
 using Pantheon.Caching.Redis;
-using Pantheon.DependencyInjection;
+using Pantheon.AspNet;
 using Xunit;
 
 namespace Pantheon.Caching.Hybrid.Tests
@@ -85,7 +85,7 @@ namespace Pantheon.Caching.Hybrid.Tests
         [Fact]
         public void ProviderModules_RegisterDistinctCacheTypes_AndHybridAsDefault()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
             var localModule = new InMemoryCachingModule();
             var externalModule = new RedisCachingModule();
             externalModule.FluentConfiguration.UseConnectionString("localhost:6379");
@@ -107,7 +107,7 @@ namespace Pantheon.Caching.Hybrid.Tests
         [Fact]
         public void HybridModule_RequiresExplicitLocalAndExternalCacheRegistrations()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
 
             var exception = Assert.Throws<InvalidOperationException>(
                 () => new HybridCachingModule().ConfigureBuilder(builder));

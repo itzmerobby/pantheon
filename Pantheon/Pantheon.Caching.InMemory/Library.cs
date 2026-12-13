@@ -3,7 +3,6 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using Pantheon;
 using Pantheon.Caching;
-using Pantheon.DependencyInjection;
 
 namespace Pantheon.Caching.InMemory
 {
@@ -11,13 +10,13 @@ namespace Pantheon.Caching.InMemory
     /// Registers the .NET in-memory implementation of <see cref="Microsoft.Extensions.Caching.Distributed.IDistributedCache"/>.
     /// </summary>
     public sealed class InMemoryCachingModule :
-        IModule<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>
+        IModule<IApplication, IApplicationBuilder<IApplication>>
     {
         /// <inheritdoc />
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
             builder.Services.AddDistributedMemoryCache();
@@ -37,7 +36,7 @@ namespace Pantheon.Caching.InMemory
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
     }

@@ -2,7 +2,6 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Pantheon;
 using Pantheon.Caching;
-using Pantheon.DependencyInjection;
 
 namespace Pantheon.Caching.Hybrid
 {
@@ -173,13 +172,13 @@ namespace Pantheon.Caching.Hybrid
     /// Registers the hybrid cache as the application's <see cref="IDistributedCache"/>.
     /// </summary>
     public sealed class HybridCachingModule :
-        IModule<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>
+        IModule<IApplication, IApplicationBuilder<IApplication>>
     {
         /// <inheritdoc />
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
             EnsureCacheIsRegistered<ILocalCache>(builder);
@@ -190,12 +189,12 @@ namespace Pantheon.Caching.Hybrid
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
 
         private static void EnsureCacheIsRegistered<TCache>(
-            DependencyInjectionApplicationBuilder builder)
+            IApplicationBuilder<IApplication> builder)
         {
             if (!builder.Services.Any(descriptor => descriptor.ServiceType == typeof(TCache)))
             {

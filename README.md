@@ -1,119 +1,48 @@
-# Pantheon
-
-Pantheon is a collection of .NET packages, each focused on a distinct purpose.
-Packages can be used independently or combined into subsystems when their
-responsibilities fit together. Rather than one all-in-one framework, Pantheon
-provides small building blocks with explicit package dependencies.
-
-## Packages
+# Pantheon package index
 
 | Package | Purpose |
 | --- | --- |
-| [Pantheon.Common](Pantheon/Pantheon.Common/README.md) | Shared types used across Pantheon packages, including `PantheonPackageException`. It does not provide an application runtime. |
-| [Pantheon](Pantheon/Pantheon/README.md) | Core abstractions and lifecycle for composing modular applications from modules, including Generic Host support. |
-| [Pantheon.AspNet](Pantheon/Pantheon.AspNet/) | ASP.NET Core integration for building modular web applications. |
-| [Pantheon.AspNet.Blazor](Pantheon/Pantheon.AspNet.Blazor/README.md) | Blazor component and rendering-mode integration for modular ASP.NET Core applications. |
-| [Pantheon.Discovery](Pantheon/Pantheon.Discovery/README.md) | Assembly-based module discovery and dependency ordering for Pantheon. |
-| [Pantheon.Data](Pantheon/Pantheon.Data/README.md) | Provider-neutral EF Core configuration shared by Pantheon database modules. |
-| [Pantheon.Data.Sqlite](Pantheon/Pantheon.Data.Sqlite/README.md) | SQLite database module for Pantheon applications. |
-| [Pantheon.Data.PostgreSQL](Pantheon/Pantheon.Data.PostgreSQL/README.md) | PostgreSQL database module for Pantheon applications. |
-| [Pantheon.Caching](Pantheon/Pantheon.Caching/README.md) | .NET `IDistributedCache` abstractions for Pantheon cache providers. |
-| [Pantheon.Caching.InMemory](Pantheon/Pantheon.Caching.InMemory/README.md) | In-memory `IDistributedCache` module for Pantheon applications. |
-| [Pantheon.Caching.Redis](Pantheon/Pantheon.Caching.Redis/README.md) | Redis `IDistributedCache` module for Pantheon applications. |
-| [Pantheon.Caching.Hybrid](Pantheon/Pantheon.Caching.Hybrid/README.md) | Hybrid in-memory and Redis cache with L2-to-L1 backfill. |
-| [Pantheon.Logging](Pantheon/Pantheon.Logging/README.md) | Microsoft.Extensions.Logging configuration module. |
-| [Pantheon.Logging.Sentry](Pantheon/Pantheon.Logging.Sentry/README.md) | Sentry logging and application monitoring integration. |
+| [Pantheon](Pantheon/Pantheon/README.md) | Core application and module abstractions, lifecycle orchestration, and configurable modules. |
+| [Pantheon.Common](Pantheon/Pantheon.Common/README.md) | Shared package exception type with stable error codes. |
+| [Pantheon.AspNet](Pantheon/Pantheon.AspNet/README.md) | ASP.NET Core `WebApplication` and builder adapters for Pantheon. |
+| [Pantheon.AspNet.Identity](Pantheon/Pantheon.AspNet.Identity/README.md) | ASP.NET Core Identity services and authentication middleware modules. |
+| [Pantheon.AspNet.Blazor](Pantheon/Pantheon.AspNet.Blazor/README.md) | Razor Components endpoint and render-mode integration for ASP.NET Core. |
+| [Pantheon.Discovery](Pantheon/Pantheon.Discovery/README.md) | Assembly-based module discovery, dependency ordering, and registration. |
+| [Pantheon.Data](Pantheon/Pantheon.Data/README.md) | Shared configuration contracts for EF Core database modules. |
+| [Pantheon.Data.Sqlite](Pantheon/Pantheon.Data.Sqlite/README.md) | EF Core SQLite `DbContext` registration module. |
+| [Pantheon.Data.PostgreSQL](Pantheon/Pantheon.Data.PostgreSQL/README.md) | EF Core PostgreSQL `DbContext` registration module. |
+| [Pantheon.Data.Identity](Pantheon/Pantheon.Data.Identity/README.md) | Entity Framework Core stores for ASP.NET Core Identity. |
+| [Pantheon.Caching](Pantheon/Pantheon.Caching/README.md) | Cache-provider contracts based on `IDistributedCache`. |
+| [Pantheon.Caching.InMemory](Pantheon/Pantheon.Caching.InMemory/README.md) | Process-local `IDistributedCache` provider module. |
+| [Pantheon.Caching.Redis](Pantheon/Pantheon.Caching.Redis/README.md) | Redis-backed `IDistributedCache` provider module. |
+| [Pantheon.Caching.Hybrid](Pantheon/Pantheon.Caching.Hybrid/README.md) | L1 local and L2 external cache composition with TTL-aware backfill. |
+| [Pantheon.Logging](Pantheon/Pantheon.Logging/README.md) | `Microsoft.Extensions.Logging` configuration module. |
+| [Pantheon.Logging.Sentry](Pantheon/Pantheon.Logging.Sentry/README.md) | Sentry logging and ASP.NET Core SDK integration. |
 
-## Subsystems
+# Maintainer guide
 
-Pantheon is a modular-application subsystem. The `Pantheon` package defines the
-application, builder, and module abstractions. Choose an integration package
-for the kind of application you are building: `Pantheon.AspNet` for ASP.NET Core,
-or the Generic Host integration included in `Pantheon`. Add
-`Pantheon.Discovery` when you want to find modules in assemblies and order them
-by their declared dependencies; otherwise, register module instances directly.
+Pantheon is a collection of independently installable .NET packages. The
+package guides above are written for application developers; this file is the
+repository map and operating guide for maintainers.
 
-These packages are separate NuGet packages, so an application can take only the
-parts it needs. Integration packages depend on the abstractions they extend,
-and shared Pantheon types are provided by `Pantheon.Common`.
+## Repository layout
 
-`Pantheon.AspNet.Blazor` builds on `Pantheon.AspNet` to configure a root
-Razor component and its static SSR, Interactive Server, WebAssembly, or Auto
-rendering support.
+- `Pantheon/` contains the solution, package projects, package guides, and test
+  projects. The projects target .NET 10.
+- `pantheon.config.json` is the authoritative list of packages included in
+  version synchronization and publishing. Update it when adding or removing a
+  package.
+- `version-sync.mjs` updates each configured package project's `<Version>`
+  element.
+- `publish.mjs` validates package versions, packs each configured project, and
+  pushes its NuGet package.
+- `.github/workflows/publish.yml` runs the release flow when a `v*` tag is
+  pushed.
 
-## Data
+## Development
 
-Pantheon.Data provides provider-neutral EF Core configuration for Pantheon database modules. Add
-`Pantheon.Data.Sqlite` or `Pantheon.Data.PostgreSQL` when you want a
-Pantheon module to register a context with that database provider.
-The provider packages configure EF Core; migrations, entity modeling, and
-database access remain EF Core responsibilities.
-
-## Caching
-
-Pantheon.Caching builds on .NET's `IDistributedCache`; it does not introduce a
-replacement cache API. Add `Pantheon.Caching.InMemory` for a process-local
-cache or `Pantheon.Caching.Redis` for a Redis-backed distributed cache. Both
-providers register through Pantheon modules and can be consumed through the
-standard ASP.NET Core caching abstractions.
-Add `Pantheon.Caching.Hybrid` to combine in-memory L1 and Redis L2 into one
-`IDistributedCache` with TTL-aware backfill.
-
-## Logging
-
-Pantheon.Logging configures Microsoft.Extensions.Logging for Generic Host and
-ASP.NET Core applications. Add a provider such as the console provider through
-its `ILoggingBuilder` configuration callback. Pantheon.Logging.Sentry adds
-Sentry logging and SDK initialization; ASP.NET Core applications also get
-Sentry's request integration.
-
-## Example
-
-The following minimal web application composes Pantheon with its ASP.NET Core
-integration:
-
-```shell
-dotnet add package Pantheon
-dotnet add package Pantheon.AspNet
-```
-
-```csharp
-using Pantheon;
-using Pantheon.AspNet;
-using Microsoft.AspNetCore.Builder;
-
-var builder = ModularWebApplication.CreateBuilder(args);
-var application =
-    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
-
-application.AddModule(new GreetingModule());
-await application.RunAsync();
-
-sealed class GreetingModule :
-    IModule<ModularWebApplication, ModularWebApplicationBuilder>
-{
-    public Type[] Dependencies => [];
-
-    public void ConfigureBuilder(ModularWebApplicationBuilder builder)
-    {
-    }
-
-    public void ConfigureApplication(ModularWebApplication app)
-    {
-        app.MapGet("/", () => "Hello from Pantheon");
-    }
-}
-```
-
-Modules configure the application builder before it is built and the
-application after it is built. The package READMEs above document installation
-and usage for each integration.
-
-## Contributing
-
-Contributions should include focused tests for behavior changes and keep package
-documentation current. The solution and test projects are in
-`Pantheon/Pantheon.slnx`; build and test from the repository root with:
+Install the .NET 10 SDK and Node.js 20. Restore, build, and test the solution
+from the repository root:
 
 ```shell
 dotnet restore Pantheon/Pantheon.slnx
@@ -121,19 +50,66 @@ dotnet build Pantheon/Pantheon.slnx --no-restore
 dotnet test Pantheon/Pantheon.slnx --no-build
 ```
 
-The projects target .NET 10. Package projects and their READMEs live under
-`Pantheon/`. Package grouping is maintained in
-[`pantheon.config.json`](pantheon.config.json). To prepare a release, synchronize
-all configured project versions and validate the publishing plan:
+Keep package README examples aligned with the package APIs and add focused
+tests for behavior changes. Each package README is included in its NuGet
+package as its public-facing package guide.
+
+## Versioning and publishing
+
+All package projects are released at one version. Before a release, update the
+versions locally and inspect the planned package set:
 
 ```shell
-node version-sync.mjs <version>
-node publish.mjs <version> --dry-run
+node version-sync.mjs 1.2.3
+node publish.mjs 1.2.3 --dry-run
 ```
 
-Publishing without `--dry-run` pushes packages to NuGet.org and requires
-`NUGET_API_KEY`.
+`version-sync.mjs` reads the package list from `pantheon.config.json`, finds
+each project's `<Version>` XML element, and writes the requested version. Its
+`--dry-run` option reports which project files would change without writing
+them.
+
+`publish.mjs` reads the same package list and obtains each project's
+`PackageId`, `Version`, and `TargetFramework` from MSBuild. It fails unless all
+configured projects have the requested version. In a real run it packs each
+project in Release configuration, verifies the expected `.nupkg` exists, and
+pushes it to NuGet.org using `NUGET_API_KEY`. Its `--dry-run` option validates
+the project versions and prints the planned pack/push operations; it does not
+pack or publish.
+
+The GitHub Actions workflow runs only for pushed tags matching `v*`. It removes
+the leading `v`, runs `version-sync.mjs` in the workflow checkout, obtains a
+short-lived NuGet API key through NuGet Trusted Publishing, then runs
+`publish.mjs`. The `release` GitHub environment and the NuGet trusted-publishing
+policy must authorize this repository and workflow. The workflow needs
+`id-token: write` for that exchange; maintainers do not store a long-lived
+NuGet API key in the repository. Because synchronization occurs in the runner,
+the tag itself does not need to contain already-synchronized project versions.
+
+For a local release, use a real NuGet API key only in the environment:
+
+```shell
+NUGET_API_KEY=<key> node publish.mjs 1.2.3
+```
+
+Do not commit the key or put it in command history. Publishing is irreversible
+for an already-used NuGet package version; verify the version and dry-run
+output before pushing a release tag.
+
+## Agent-assisted contributions
+
+Human contributors remain in the loop and own the direction of the project.
+Creative ideas, product decisions, and final acceptance belong to a human.
+An agent may implement a change only when the human can visualize how it will
+be implemented and can understand, review, and take responsibility for the
+resulting code. Use agents to accelerate implementation, not to delegate
+judgment or ownership. Review the diff, run relevant validation, and make the
+release decision as the responsible maintainer.
+
+## Contributor
+
+- [itzmerobby](https://github.com/itzmerobby)
 
 ## License
 
-Packages are licensed under the MIT license.
+The packages are licensed under the MIT license.

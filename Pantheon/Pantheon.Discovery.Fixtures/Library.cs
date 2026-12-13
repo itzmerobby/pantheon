@@ -1,4 +1,5 @@
 using Pantheon;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Pantheon.Discovery.Fixtures
 {
@@ -29,6 +30,8 @@ namespace Pantheon.Discovery.Fixtures
     public sealed class CallingAssemblyFixtureApplicationBuilder :
         IApplicationBuilder<CallingAssemblyFixtureApplication>
     {
+        public IServiceCollection Services { get; } = new ServiceCollection();
+
         public string? ConfiguredName { get; set; }
 
         public CallingAssemblyFixtureApplication Build() => new();

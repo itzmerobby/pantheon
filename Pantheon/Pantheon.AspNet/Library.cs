@@ -19,8 +19,7 @@ namespace Pantheon.AspNet
     /// </summary>
     public sealed class ModularWebApplication :
         IApplication,
-        IHost,
-        IApplicationBuilder,
+        Microsoft.AspNetCore.Builder.IApplicationBuilder,
         IEndpointRouteBuilder,
         IDisposable,
         IAsyncDisposable
@@ -51,17 +50,17 @@ namespace Pantheon.AspNet
 
         public ICollection<string> Urls => Application.Urls;
 
-        IServiceProvider IApplicationBuilder.ApplicationServices
+        IServiceProvider Microsoft.AspNetCore.Builder.IApplicationBuilder.ApplicationServices
         {
-            get => ((IApplicationBuilder)Application).ApplicationServices;
-            set => ((IApplicationBuilder)Application).ApplicationServices = value;
+            get => ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).ApplicationServices;
+            set => ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).ApplicationServices = value;
         }
 
-        IFeatureCollection IApplicationBuilder.ServerFeatures =>
-            ((IApplicationBuilder)Application).ServerFeatures;
+        IFeatureCollection Microsoft.AspNetCore.Builder.IApplicationBuilder.ServerFeatures =>
+            ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).ServerFeatures;
 
-        IDictionary<string, object?> IApplicationBuilder.Properties =>
-            ((IApplicationBuilder)Application).Properties;
+        IDictionary<string, object?> Microsoft.AspNetCore.Builder.IApplicationBuilder.Properties =>
+            ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).Properties;
 
         ICollection<EndpointDataSource> IEndpointRouteBuilder.DataSources =>
             ((IEndpointRouteBuilder)Application).DataSources;
@@ -69,16 +68,17 @@ namespace Pantheon.AspNet
         IServiceProvider IEndpointRouteBuilder.ServiceProvider =>
             ((IEndpointRouteBuilder)Application).ServiceProvider;
 
-        public IApplicationBuilder Use(Func<RequestDelegate, RequestDelegate> middleware) =>
-            ((IApplicationBuilder)Application).Use(middleware);
+        public Microsoft.AspNetCore.Builder.IApplicationBuilder Use(
+            Func<RequestDelegate, RequestDelegate> middleware) =>
+            ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).Use(middleware);
 
-        public IApplicationBuilder New() =>
-            ((IApplicationBuilder)Application).New();
+        public Microsoft.AspNetCore.Builder.IApplicationBuilder New() =>
+            ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).New();
 
-        RequestDelegate IApplicationBuilder.Build() =>
-            ((IApplicationBuilder)Application).Build();
+        RequestDelegate Microsoft.AspNetCore.Builder.IApplicationBuilder.Build() =>
+            ((Microsoft.AspNetCore.Builder.IApplicationBuilder)Application).Build();
 
-        IApplicationBuilder IEndpointRouteBuilder.CreateApplicationBuilder() =>
+        Microsoft.AspNetCore.Builder.IApplicationBuilder IEndpointRouteBuilder.CreateApplicationBuilder() =>
             ((IEndpointRouteBuilder)Application).CreateApplicationBuilder();
 
         public void Run() => Application.Run();
@@ -130,6 +130,7 @@ namespace Pantheon.AspNet
     /// Pantheon's <see cref="IApplicationBuilder{T}"/> abstraction.
     /// </summary>
     public sealed class ModularWebApplicationBuilder :
+        IApplicationBuilder<IApplication>,
         IApplicationBuilder<ModularWebApplication>,
         IHostApplicationBuilder
     {
@@ -193,5 +194,10 @@ namespace Pantheon.AspNet
             new(WebApplication.CreateEmptyBuilder(options));
 
         public ModularWebApplication Build() => new(Builder.Build());
+
+        ModularWebApplication IApplicationBuilder<ModularWebApplication>.Build() =>
+            Build();
+
+        IApplication IApplicationBuilder<IApplication>.Build() => Build();
     }
 }

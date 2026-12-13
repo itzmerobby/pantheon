@@ -11,6 +11,7 @@
             "packages": [
                 "Pantheon",
                 "Pantheon.AspNet",
+                "Pantheon.AspNet.Identity",
                 "Pantheon.AspNet.Blazor",
                 "Pantheon.Discovery"
             ]
@@ -20,7 +21,8 @@
             "packages": [
                 "Pantheon.Data",
                 "Pantheon.Data.Sqlite",
-                "Pantheon.Data.PostgreSQL"
+                "Pantheon.Data.PostgreSQL",
+                "Pantheon.Data.Identity"
             ]
         },
         {

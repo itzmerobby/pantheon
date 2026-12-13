@@ -1,28 +1,49 @@
 # Pantheon.Caching.Redis
 
-Registers the .NET StackExchange.Redis `IDistributedCache` implementation as a
-Pantheon module. The Redis connection string is required; an optional instance
-name prefixes cache keys. The module also registers the provider as
-`IExternalCache`, including its remaining-TTL query used by hybrid backfill.
+`Pantheon.Caching.Redis` registers the StackExchange.Redis-backed
+`IDistributedCache` as both `IExternalCache` and `IDistributedCache`.
+`IExternalCache` also exposes remaining entry lifetime for the hybrid cache.
 
 ```shell
 dotnet add package Pantheon.Caching.Redis
 ```
 
-```csharp
-using Pantheon;
-using Pantheon.Caching.Redis;
-using Pantheon.DependencyInjection;
-using Microsoft.Extensions.Caching.Distributed;
+## Configure Redis
 
-var builder = DependencyInjectionApplicationBuilder.CreateBuilder(args);
-var application =
-    new ModularApplication<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>(builder);
-application.AddModule<RedisCachingModule, RedisCachingFluentConfiguration>(
-    configuration => configuration
-        .UseConnectionString("localhost:6379")
-        .UseInstanceName("my-app:"));
+The connection string is required. `UseInstanceName` optionally prefixes
+cache keys, which is useful when an application shares a Redis database with
+other applications:
+
+```csharp
+using Microsoft.Extensions.Caching.Distributed;
+using Pantheon;
+using Pantheon.AspNet;
+using Pantheon.Caching.Redis;
+
+var builder = ModularWebApplicationBuilder.Create(args);
+var module = new RedisCachingModule();
+
+var connectionString =
+    Environment.GetEnvironmentVariable("REDIS_CONNECTION_STRING")
+    ?? throw new InvalidOperationException("Set REDIS_CONNECTION_STRING.");
+
+module.FluentConfiguration
+    .UseConnectionString(connectionString)
+    .UseInstanceName("my-app:");
+module.ConfigureBuilder(builder);
+
+var app = builder.Build();
+module.ConfigureApplication(app);
+await app.RunAsync();
 ```
 
-Inject and use the standard `IDistributedCache` API in services. Additional
-`RedisCacheOptions` can be configured through `ConfigureOptions`.
+Use `ConfigureOptions` to configure additional `RedisCacheOptions`. Inject
+`IDistributedCache` and use the standard .NET distributed-cache methods and
+entry expiration options. Keep Redis credentials outside source control.
+
+This provider is suitable for sharing cache entries between application
+instances. Redis availability, persistence, eviction, and network security
+are managed by your Redis deployment. `ConfigureBuilder` must run before the
+host is built. To register the module inside
+`ModularApplication<TApplication, TBuilder>`, supply an adapter between its
+interface-level module contract and your concrete application types.

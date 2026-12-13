@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Pantheon.AspNet\Pantheon.AspNet.csproj" />
     <ProjectReference Include="..\Pantheon\Pantheon.csproj" />
   </ItemGroup>
 

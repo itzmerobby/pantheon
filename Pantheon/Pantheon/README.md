@@ -1,45 +1,98 @@
 # Pantheon
 
-A simple library for creating modular applications in C#.
-
-## Installation
+Pantheon provides the core contracts for composing an application from
+independent modules. A module can register services before the application is
+built, then configure middleware, routes, or other application behavior after
+the build.
 
 ```shell
 dotnet add package Pantheon
 ```
 
-Package-detected application configuration and execution failures throw
-`PantheonPackageException` from the `Pantheon.Common` package. Its `Code`
-property provides a stable identifier; exceptions thrown by module callbacks,
-application builders, or applications are available as `InnerException`.
+The package supplies the abstractions and composition pipeline; it does not
+include a concrete Generic Host application builder. For ASP.NET Core, install
+[`Pantheon.AspNet`](../Pantheon.AspNet/README.md), which adapts the built-in
+`WebApplication` types. For another host, implement `IApplication` and
+`IApplicationBuilder<TApplication>` for that host.
 
-`IApplication` extends `Microsoft.Extensions.Hosting.IHost`, so application
-types composed by `ModularApplication` expose the standard host services and
-lifecycle methods. Modules remain explicitly registered; use
-`ConfigureBuilder` to add services to the host's dependency-injection
-container.
+## Application lifecycle
 
-The Generic Host builder adapter is included in this package under the
-`Pantheon.DependencyInjection` namespace.
+`IApplication` extends `IHost`. A builder implements
+`IApplicationBuilder<TApplication>` and exposes the `IServiceCollection` used
+to configure services. Each `IModule<TApplication, TBuilder>` has two phases:
 
-## Configurable modules
+1. `ConfigureBuilder` runs before `Build`, for service and options
+   registrations.
+2. `ConfigureApplication` runs after `Build`, for middleware, routes, and
+   other setup that requires the built application.
 
-Implement `IConfigurableModule<TApplication, TBuilder, TFluentConfiguration>`
-to expose a typed configuration object. Configure it while registering the
-module:
+`ModularApplication<TApplication, TBuilder>` runs all registered modules in
+registration order in both phases. It validates that at least one module is
+registered and that every declared dependency type is also registered. It does
+not add missing dependencies or reorder modules. Register dependencies
+explicitly and in the order you want their configuration callbacks to run.
+Each modular application instance can be run only once.
+
+## Registering modules
+
+Register a module instance directly:
 
 ```csharp
-application.AddModule<LoggingModule, LoggingConfiguration>(
-    configuration => configuration.SetMinimumLevel(LogLevel.Information));
+application.AddModule(new GreetingModule());
 ```
 
-For modules that need constructor dependencies, use the factory overload:
+The following module shape works with any matching application and builder
+implementation:
 
 ```csharp
-application.AddModule<LoggingModule, LoggingConfiguration>(
-    () => new LoggingModule(loggerFactory),
-    configuration => configuration.SetMinimumLevel(LogLevel.Information));
+using Pantheon;
+
+sealed class GreetingModule :
+    IModule<MyApplication, MyApplicationBuilder>
+{
+    public Type[] Dependencies => [];
+
+    public void ConfigureBuilder(MyApplicationBuilder builder)
+    {
+        builder.Services.AddSingleton<GreetingService>();
+    }
+
+    public void ConfigureApplication(MyApplication app)
+    {
+        app.MapGreetingEndpoint();
+    }
+}
 ```
 
-Existing `IModule<TApplication, TBuilder>` implementations and
-`AddModule(module)` calls remain unchanged.
+`MyApplication` and `MyApplicationBuilder` above are the host types supplied by
+your adapter; they are illustrative names, not Pantheon types.
+
+For a module implementing `IConfigurableModule<TApplication, TBuilder,
+TConfiguration>`, use the generic registration overload:
+
+```csharp
+application.AddModule<CacheModule, CacheConfiguration>(
+    configuration => configuration.SetCapacity(500));
+```
+
+If the module needs constructor dependencies, provide a factory:
+
+```csharp
+application.AddModule<CacheModule, CacheConfiguration>(
+    () => new CacheModule(cacheBackend),
+    configuration => configuration.SetCapacity(500));
+```
+
+`RunAsync` accepts a cancellation token and propagates cancellation. Other
+failures detected by Pantheon's composition pipeline are reported as
+`PantheonPackageException`; inspect its `Code` property for a stable
+identifier. Exceptions thrown by module callbacks or the host are preserved
+as the inner exception.
+
+## Related packages
+
+- [`Pantheon.AspNet`](../Pantheon.AspNet/README.md) adapts ASP.NET Core.
+- [`Pantheon.Discovery`](../Pantheon.Discovery/README.md) discovers and orders
+  modules from assemblies.
+- [`Pantheon.Common`](../Pantheon.Common/README.md) contains the shared
+  `PantheonPackageException` type.

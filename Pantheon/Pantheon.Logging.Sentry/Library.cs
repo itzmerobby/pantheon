@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Pantheon;
 using Pantheon.AspNet;
-using Pantheon.DependencyInjection;
 using Pantheon.Logging;
 using Sentry;
 using Sentry.AspNetCore;
@@ -65,8 +64,8 @@ namespace Pantheon.Logging.Sentry
     /// </summary>
     public sealed class SentryLoggingModule :
         IConfigurableModule<
-            DependencyInjectionApplication,
-            DependencyInjectionApplicationBuilder,
+            IApplication,
+            IApplicationBuilder<IApplication>,
             SentryLoggingFluentConfiguration>,
         IConfigurableModule<
             ModularWebApplication,
@@ -80,7 +79,7 @@ namespace Pantheon.Logging.Sentry
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
             builder.Services.AddLogging(logging =>
@@ -90,18 +89,10 @@ namespace Pantheon.Logging.Sentry
                     FluentConfiguration.LoggingOptionsConfiguration?.Invoke(options);
                 });
             });
-
-            builder.Builder.UseSentry(options =>
-            {
-                if (FluentConfiguration.Dsn is not null)
-                {
-                    options.Dsn = FluentConfiguration.Dsn;
-                }
-            });
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
 

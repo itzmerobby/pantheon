@@ -13,7 +13,7 @@ description: User's C# Coding Style. Use before coding in C#.
 - Classes, records, structs, enums, DTOs, and delegates are PascalCase.
 - Interfaces are PascalCase with the standard `I` prefix (`IOrderRepository`).
 - Methods, properties, and events are PascalCase. Async methods end in `Async`.
-- Name files after the type they contain, one primary type per file (`OrderService.cs`).
+- A library must have its code only in Library.cs (for easier reviewing and context). It must use block-scoped namespace syntax.
 - Booleans read as a statement of fact (`isExpired`, `hasPendingOrders`).
 
 ## Structure
@@ -37,7 +37,6 @@ description: User's C# Coding Style. Use before coding in C#.
 
 ## Formatting
 
-- Use file-scoped namespaces.
 - Use `var` when the type is obvious from the right-hand side. Otherwise state the type.
 - Enable nullable reference types and handle nulls explicitly.
 - Use `async`/`await` end to end. Avoid `.Result` and `.Wait()`.

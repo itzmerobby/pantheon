@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Pantheon.Data;
 using Pantheon;
-using Pantheon.DependencyInjection;
 
 namespace Pantheon.Data.Sqlite
 {
@@ -12,8 +11,8 @@ namespace Pantheon.Data.Sqlite
     /// <typeparam name="TDbContext">The DbContext to register.</typeparam>
     public sealed class SqliteDatabaseModule<TDbContext> :
         IConfigurableModule<
-            DependencyInjectionApplication,
-            DependencyInjectionApplicationBuilder,
+            IApplication,
+            IApplicationBuilder<IApplication>,
             DatabaseFluentConfiguration>
         where TDbContext : DbContext
     {
@@ -24,7 +23,7 @@ namespace Pantheon.Data.Sqlite
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
 
@@ -40,7 +39,7 @@ namespace Pantheon.Data.Sqlite
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
     }

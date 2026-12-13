@@ -1,6 +1,7 @@
 using Pantheon.Discovery;
 using Pantheon.Discovery.Fixtures;
 using Pantheon.Common;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Pantheon.Discovery.Tests
@@ -125,6 +126,8 @@ namespace Pantheon.Discovery.Tests
 
         public sealed class TestApplicationBuilder : IApplicationBuilder<TestApplication>
         {
+            public IServiceCollection Services { get; } = new ServiceCollection();
+
             public TestApplication Build() => new();
         }
 

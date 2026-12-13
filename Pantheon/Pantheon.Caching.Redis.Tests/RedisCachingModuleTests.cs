@@ -2,7 +2,7 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Pantheon.Caching;
 using Pantheon.Caching.Redis;
-using Pantheon.DependencyInjection;
+using Pantheon.AspNet;
 using Xunit;
 
 namespace Pantheon.Caching.Redis.Tests
@@ -12,7 +12,7 @@ namespace Pantheon.Caching.Redis.Tests
         [Fact]
         public void ConfigureBuilder_RequiresConnectionString()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
             var module = new RedisCachingModule();
 
             Assert.Throws<InvalidOperationException>(() => module.ConfigureBuilder(builder));
@@ -21,7 +21,7 @@ namespace Pantheon.Caching.Redis.Tests
         [Fact]
         public void ConfigureBuilder_RegistersDistributedCacheImplementation()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
             var module = new RedisCachingModule();
             module.FluentConfiguration.UseConnectionString("localhost:6379");
             module.ConfigureBuilder(builder);

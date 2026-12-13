@@ -1,24 +1,40 @@
 # Pantheon.Caching.InMemory
 
-Registers the .NET in-memory `IDistributedCache` implementation as a Pantheon
-module. This is useful for local development and single-process deployments;
-each application instance has an independent cache. The module also registers
-the provider as `ILocalCache`.
+`Pantheon.Caching.InMemory` registers the .NET distributed-memory cache as
+both `ILocalCache` and `IDistributedCache` in a Pantheon application.
 
 ```shell
 dotnet add package Pantheon.Caching.InMemory
 ```
 
-```csharp
-using Pantheon;
-using Pantheon.Caching.InMemory;
-using Pantheon.DependencyInjection;
-using Microsoft.Extensions.Caching.Distributed;
+## Register the provider
 
-var builder = DependencyInjectionApplicationBuilder.CreateBuilder(args);
-var application =
-    new ModularApplication<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>(builder);
-application.AddModule(new InMemoryCachingModule());
+The module exposes Pantheon's interface-level module callbacks. This example
+invokes them directly with the ASP.NET Core adapter:
+
+```csharp
+using Microsoft.Extensions.Caching.Distributed;
+using Pantheon;
+using Pantheon.AspNet;
+using Pantheon.Caching.InMemory;
+
+var builder = ModularWebApplicationBuilder.Create(args);
+var module = new InMemoryCachingModule();
+module.ConfigureBuilder(builder);
+
+var app = builder.Build();
+module.ConfigureApplication(app);
+await app.RunAsync();
 ```
 
-Inject and use the standard `IDistributedCache` API in services.
+Inject `IDistributedCache` into application services and use its standard
+`GetAsync`, `SetAsync`, `RefreshAsync`, and `RemoveAsync` methods. Set
+expiration through `DistributedCacheEntryOptions`.
+
+Entries live in the current process and are not shared across replicas or
+preserved through process restarts. Use this provider for development,
+single-process workloads, or as the L1 tier of
+[`Pantheon.Caching.Hybrid`](../Pantheon.Caching.Hybrid/README.md).
+`ConfigureBuilder` must run before the host is built. To register the module
+inside `ModularApplication<TApplication, TBuilder>`, supply an adapter between
+its interface-level module contract and your concrete application types.

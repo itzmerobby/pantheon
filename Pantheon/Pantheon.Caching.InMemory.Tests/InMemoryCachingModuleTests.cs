@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Pantheon;
 using Pantheon.Caching;
 using Pantheon.Caching.InMemory;
-using Pantheon.DependencyInjection;
+using Pantheon.AspNet;
 using Xunit;
 
 namespace Pantheon.Caching.InMemory.Tests
@@ -13,7 +13,7 @@ namespace Pantheon.Caching.InMemory.Tests
         [Fact]
         public async Task ConfigureBuilder_RegistersDistributedCacheImplementation()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
             var module = new InMemoryCachingModule();
             module.ConfigureBuilder(builder);
             using var app = builder.Build();

@@ -5,7 +5,6 @@ using Microsoft.Extensions.Options;
 using StackExchange.Redis;
 using Pantheon;
 using Pantheon.Caching;
-using Pantheon.DependencyInjection;
 
 namespace Pantheon.Caching.Redis
 {
@@ -60,8 +59,8 @@ namespace Pantheon.Caching.Redis
     /// </summary>
     public sealed class RedisCachingModule :
         IConfigurableModule<
-            DependencyInjectionApplication,
-            DependencyInjectionApplicationBuilder,
+            IApplication,
+            IApplicationBuilder<IApplication>,
             RedisCachingFluentConfiguration>
     {
         /// <inheritdoc />
@@ -71,7 +70,7 @@ namespace Pantheon.Caching.Redis
         public Type[] Dependencies => [];
 
         /// <inheritdoc />
-        public void ConfigureBuilder(DependencyInjectionApplicationBuilder builder)
+        public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
 
@@ -101,7 +100,7 @@ namespace Pantheon.Caching.Redis
         }
 
         /// <inheritdoc />
-        public void ConfigureApplication(DependencyInjectionApplication app)
+        public void ConfigureApplication(IApplication app)
         {
         }
     }

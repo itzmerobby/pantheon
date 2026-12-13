@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Pantheon.Data;
 using Pantheon.Data.Sqlite;
 using Pantheon;
-using Pantheon.DependencyInjection;
+using Pantheon.AspNet;
 using Xunit;
 
 namespace Pantheon.Data.Sqlite.Tests
@@ -13,14 +13,9 @@ namespace Pantheon.Data.Sqlite.Tests
         [Fact]
         public void ConfigureBuilder_RegistersContextWithSqliteProvider()
         {
-            var builder = DependencyInjectionApplicationBuilder.CreateBuilder([]);
+            var builder = ModularWebApplication.CreateBuilder([]);
             var module = new SqliteDatabaseModule<TestDbContext>();
-            var application =
-                new ModularApplication<DependencyInjectionApplication, DependencyInjectionApplicationBuilder>(builder);
-
-            application.AddModule<SqliteDatabaseModule<TestDbContext>, DatabaseFluentConfiguration>(
-                () => module,
-                configuration => configuration.UseConnectionString("Data Source=:memory:"));
+            module.FluentConfiguration.UseConnectionString("Data Source=:memory:");
             module.ConfigureBuilder(builder);
             using var app = builder.Build();
 

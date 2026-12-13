@@ -4,8 +4,12 @@
   <Project Path="Pantheon.Data.Sqlite.Tests/Pantheon.Data.Sqlite.Tests.csproj" />
   <Project Path="Pantheon.Data.PostgreSQL/Pantheon.Data.PostgreSQL.csproj" />
   <Project Path="Pantheon.Data.PostgreSQL.Tests/Pantheon.Data.PostgreSQL.Tests.csproj" />
+  <Project Path="Pantheon.Data.Identity/Pantheon.Data.Identity.csproj" />
+  <Project Path="Pantheon.Data.Identity.Tests/Pantheon.Data.Identity.Tests.csproj" />
   <Project Path="Pantheon.AspNet/Pantheon.AspNet.csproj" />
   <Project Path="Pantheon.AspNet.Tests/Pantheon.AspNet.Tests.csproj" />
+  <Project Path="Pantheon.AspNet.Identity/Pantheon.AspNet.Identity.csproj" />
+  <Project Path="Pantheon.AspNet.Identity.Tests/Pantheon.AspNet.Identity.Tests.csproj" />
   <Project Path="Pantheon.AspNet.Blazor/Pantheon.AspNet.Blazor.csproj" />
   <Project Path="Pantheon.AspNet.Blazor.Tests/Pantheon.AspNet.Blazor.Tests.csproj" />
   <Project Path="Pantheon.Discovery/Pantheon.Discovery.csproj" />
