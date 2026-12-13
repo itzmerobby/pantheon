@@ -16,45 +16,33 @@ dotnet add package Pantheon.Caching.Redis
 
 ```csharp
 using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.DependencyInjection;
 using Pantheon;
 using Pantheon.AspNet;
 using Pantheon.Caching.Hybrid;
 using Pantheon.Caching.InMemory;
 using Pantheon.Caching.Redis;
 
-var builder = ModularWebApplicationBuilder.Create(args);
-var inMemory = new InMemoryCachingModule();
-var redis = new RedisCachingModule();
-redis.FluentConfiguration.UseConnectionString(
-    Environment.GetEnvironmentVariable("REDIS_CONNECTION_STRING")
-    ?? throw new InvalidOperationException("Set REDIS_CONNECTION_STRING."));
-var hybrid = new HybridCachingModule();
-IModule<IApplication, IApplicationBuilder<IApplication>>[] modules =
-    [inMemory, redis, hybrid];
+var builder = ModularWebApplication.CreateBuilder(args);
+var application =
+    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
 
-foreach (var module in modules)
-{
-    module.ConfigureBuilder(builder);
-}
-
-var app = builder.Build();
-foreach (var module in modules)
-{
-    module.ConfigureApplication(app);
-}
-
-await app.RunAsync();
+application.AddModule(new InMemoryCachingModule());
+application.AddModule<RedisCachingModule, RedisCachingFluentConfiguration>(
+    configuration => configuration.UseConnectionString(
+        Environment.GetEnvironmentVariable("REDIS_CONNECTION_STRING")
+        ?? throw new InvalidOperationException("Set REDIS_CONNECTION_STRING.")));
+application.AddModule(new HybridCachingModule());
+await application.RunAsync();
 ```
 
 Register an implementation of `ILocalCache` and an implementation of
 `IExternalCache` before `HybridCachingModule`. The module validates these
 service registrations during builder configuration and registers the hybrid
-cache as the application's `IDistributedCache`. The example manually runs the
-module callbacks in registration order. A `ModularApplication` with concrete
-generic types needs an adapter between these interface-level module contracts
-and your concrete application types. Supply the Redis connection through
-deployment configuration, not source control.
+cache as the application's `IDistributedCache`. `ModularApplication` runs
+builder callbacks in registration order, so add the local and external
+providers before the hybrid module. The modules can be registered directly
+with concrete application and builder types; no adapter is needed. Supply the
+Redis connection through deployment configuration, not source control.
 
 Hybrid reads depend on `IExternalCache.GetTtlAsync` to apply the remaining L2
 TTL to L1. Entries without an expiration remain without a local expiration.

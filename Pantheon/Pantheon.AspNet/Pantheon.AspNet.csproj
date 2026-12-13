@@ -13,7 +13,7 @@
 
     <IsPackable>true</IsPackable>
     <PackageId>Pantheon.AspNet</PackageId>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Authors>itzmerobby</Authors>
     <Description>ASP.NET Core integration for building modular applications with Pantheon.</Description>
     <PackageTags>modular;modules;plugins;architecture;aspnetcore</PackageTags>

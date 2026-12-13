@@ -12,7 +12,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Data.PostgreSQL</PackageId>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Authors>itzmerobby</Authors>
     <Description>PostgreSQL provider module for Pantheon.Data and Pantheon.</Description>
     <PackageTags>entity-framework;efcore;postgresql;data;modularity</PackageTags>

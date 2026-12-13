@@ -35,10 +35,10 @@ replace the selected provider.
 - [`Pantheon.Data.Identity`](../Pantheon.Data.Identity/README.md) registers
   EF Core stores for ASP.NET Core Identity.
 
-The database modules implement Pantheon's interface-level module contracts.
-Your host must invoke their builder callback before building the application,
-then invoke their application callback. If you use
-`ModularApplication<TApplication, TBuilder>`, provide an adapter that bridges
-these module contracts to the concrete application and builder types.
-[`Pantheon.AspNet`](../Pantheon.AspNet/README.md) supplies an ASP.NET Core
-builder, but does not include that module adapter.
+The SQLite and PostgreSQL modules can be registered directly with
+`ModularApplication<TApplication, TBuilder>`, including when the application
+and builder use concrete host types. Their contravariant module contracts
+bridge to those types, so no adapter is needed. The configurable registration
+overload can apply `DatabaseFluentConfiguration` while adding a provider
+module. [`Pantheon.AspNet`](../Pantheon.AspNet/README.md) supplies the ASP.NET
+Core application and builder types.

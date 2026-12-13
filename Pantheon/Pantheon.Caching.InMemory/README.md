@@ -9,8 +9,8 @@ dotnet add package Pantheon.Caching.InMemory
 
 ## Register the provider
 
-The module exposes Pantheon's interface-level module callbacks. This example
-invokes them directly with the ASP.NET Core adapter:
+The module can be registered directly with Pantheon's ASP.NET Core
+`ModularApplication`:
 
 ```csharp
 using Microsoft.Extensions.Caching.Distributed;
@@ -18,13 +18,12 @@ using Pantheon;
 using Pantheon.AspNet;
 using Pantheon.Caching.InMemory;
 
-var builder = ModularWebApplicationBuilder.Create(args);
-var module = new InMemoryCachingModule();
-module.ConfigureBuilder(builder);
+var builder = ModularWebApplication.CreateBuilder(args);
+var application =
+    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
 
-var app = builder.Build();
-module.ConfigureApplication(app);
-await app.RunAsync();
+application.AddModule(new InMemoryCachingModule());
+await application.RunAsync();
 ```
 
 Inject `IDistributedCache` into application services and use its standard
@@ -35,6 +34,6 @@ Entries live in the current process and are not shared across replicas or
 preserved through process restarts. Use this provider for development,
 single-process workloads, or as the L1 tier of
 [`Pantheon.Caching.Hybrid`](../Pantheon.Caching.Hybrid/README.md).
-`ConfigureBuilder` must run before the host is built. To register the module
-inside `ModularApplication<TApplication, TBuilder>`, supply an adapter between
-its interface-level module contract and your concrete application types.
+Pantheon's contravariant module contract lets `ModularApplication` register
+this module directly with concrete application and builder types; no adapter
+is needed.

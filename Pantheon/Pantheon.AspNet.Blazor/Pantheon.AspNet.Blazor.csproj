@@ -15,7 +15,7 @@
 
     <IsPackable>true</IsPackable>
     <PackageId>Pantheon.AspNet.Blazor</PackageId>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Authors>itzmerobby</Authors>
     <Description>Blazor integration for modular ASP.NET Core applications.</Description>
     <PackageTags>blazor;aspnetcore;modular;components</PackageTags>

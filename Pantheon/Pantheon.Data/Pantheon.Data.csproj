@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Data</PackageId>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Authors>itzmerobby</Authors>
     <Description>Provider-neutral EF Core configuration for Pantheon database modules.</Description>
     <PackageTags>entity-framework;efcore;data;querying</PackageTags>

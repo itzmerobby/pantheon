@@ -39,7 +39,7 @@ namespace Pantheon
     /// </summary>
     /// <typeparam name="TApplication">The application type being composed.</typeparam>
     /// <typeparam name="TBuilder">The builder type that produces the application.</typeparam>
-    public interface IModule<TApplication, TBuilder>
+    public interface IModule<in TApplication, in TBuilder>
       where TApplication : class, IApplication
       where TBuilder : IApplicationBuilder<TApplication>
     {
@@ -77,7 +77,7 @@ namespace Pantheon
     /// <typeparam name="TApplication">The application type being composed.</typeparam>
     /// <typeparam name="TBuilder">The builder type that produces the application.</typeparam>
     /// <typeparam name="TFluentConfiguration">The module's configuration type.</typeparam>
-    public interface IConfigurableModule<TApplication, TBuilder, TFluentConfiguration> :
+    public interface IConfigurableModule<in TApplication, in TBuilder, TFluentConfiguration> :
         IModule<TApplication, TBuilder>
       where TApplication : class, IApplication
       where TBuilder : IApplicationBuilder<TApplication>

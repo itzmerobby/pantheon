@@ -10,7 +10,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Logging</PackageId>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Authors>itzmerobby</Authors>
     <Description>Microsoft.Extensions.Logging module for Pantheon applications.</Description>
     <PackageTags>logging;logging-provider;modularity</PackageTags>

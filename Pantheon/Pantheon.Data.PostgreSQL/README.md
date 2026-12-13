@@ -10,9 +10,8 @@ dotnet add package Pantheon.Data.PostgreSQL
 
 ## Register a context
 
-The module exposes builder and application callbacks against Pantheon's
-interface-level module contract. This example invokes those callbacks directly
-with the ASP.NET Core adapter:
+Register the module directly with Pantheon's ASP.NET Core
+`ModularApplication`:
 
 ```csharp
 using Pantheon;
@@ -20,21 +19,20 @@ using Pantheon.AspNet;
 using Pantheon.Data;
 using Pantheon.Data.PostgreSQL;
 
-var builder = ModularWebApplicationBuilder.Create(args);
-var module = new PostgreSQLDatabaseModule<AppDbContext>();
-
+var builder = ModularWebApplication.CreateBuilder(args);
 var connectionString =
     Environment.GetEnvironmentVariable("ConnectionStrings__App")
     ?? throw new InvalidOperationException("Set ConnectionStrings__App.");
 
-module.FluentConfiguration
-    .UseConnectionString(connectionString)
-    .ConfigureOptions(options => options.EnableDetailedErrors());
-module.ConfigureBuilder(builder);
-
-var app = builder.Build();
-module.ConfigureApplication(app);
-await app.RunAsync();
+var application =
+    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
+application.AddModule<
+    PostgreSQLDatabaseModule<AppDbContext>,
+    DatabaseFluentConfiguration>(
+        configuration => configuration
+            .UseConnectionString(connectionString)
+            .ConfigureOptions(options => options.EnableDetailedErrors()));
+await application.RunAsync();
 ```
 
 `AppDbContext` is your application's `DbContext`. The module registers it with
@@ -42,7 +40,6 @@ await app.RunAsync();
 additional EF Core configuration is optional. Load production credentials
 from a secret store or environment rather than source control.
 
-`ConfigureBuilder` must run before `Build`, and `ConfigureApplication` after
-it. A `ModularApplication` with concrete generic types needs an adapter to
-register this interface-level module; the package does not provide that
-adapter.
+`ModularApplication` invokes the module's builder callback before building
+the host and its application callback afterward. The module can be registered
+with concrete application and builder types without an adapter.

@@ -20,21 +20,18 @@ using Pantheon;
 using Pantheon.AspNet;
 using Pantheon.Caching.Redis;
 
-var builder = ModularWebApplicationBuilder.Create(args);
-var module = new RedisCachingModule();
-
+var builder = ModularWebApplication.CreateBuilder(args);
 var connectionString =
     Environment.GetEnvironmentVariable("REDIS_CONNECTION_STRING")
     ?? throw new InvalidOperationException("Set REDIS_CONNECTION_STRING.");
 
-module.FluentConfiguration
-    .UseConnectionString(connectionString)
-    .UseInstanceName("my-app:");
-module.ConfigureBuilder(builder);
-
-var app = builder.Build();
-module.ConfigureApplication(app);
-await app.RunAsync();
+var application =
+    new ModularApplication<ModularWebApplication, ModularWebApplicationBuilder>(builder);
+application.AddModule<RedisCachingModule, RedisCachingFluentConfiguration>(
+    configuration => configuration
+        .UseConnectionString(connectionString)
+        .UseInstanceName("my-app:"));
+await application.RunAsync();
 ```
 
 Use `ConfigureOptions` to configure additional `RedisCacheOptions`. Inject
@@ -43,7 +40,6 @@ entry expiration options. Keep Redis credentials outside source control.
 
 This provider is suitable for sharing cache entries between application
 instances. Redis availability, persistence, eviction, and network security
-are managed by your Redis deployment. `ConfigureBuilder` must run before the
-host is built. To register the module inside
-`ModularApplication<TApplication, TBuilder>`, supply an adapter between its
-interface-level module contract and your concrete application types.
+are managed by your Redis deployment. The module's contravariant contract
+allows `ModularApplication` to register it with concrete application and
+builder types; no adapter is needed.
