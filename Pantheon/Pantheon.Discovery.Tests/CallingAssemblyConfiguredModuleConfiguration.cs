@@ -1,6 +1,3 @@
-using Pantheon;
-using Pantheon.Discovery.Fixtures;
-
 namespace Pantheon.Discovery.Fixtures
 {
     public sealed class CallingAssemblyConfiguredModuleConfiguration :

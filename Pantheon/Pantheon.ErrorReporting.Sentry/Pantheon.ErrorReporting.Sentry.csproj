@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Pantheon.AspNet\Pantheon.AspNet.csproj" />
+    <ProjectReference Include="..\Pantheon.ErrorReporting\Pantheon.ErrorReporting.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Pantheon.ErrorReporting.Sentry</PackageId>
+    <Version>1.0.6</Version>
+    <Authors>itzmerobby</Authors>
+    <Description>Sentry error-reporting module for Pantheon applications.</Description>
+    <PackageTags>error-reporting;sentry;exceptions;monitoring;modularity</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/itzmerobby/pantheon</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/itzmerobby/pantheon</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Sentry.AspNetCore" Version="7.0.1" />
+    <PackageReference Include="Sentry.Extensions.Logging" Version="7.0.1" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

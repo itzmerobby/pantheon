@@ -1,7 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon.Data;
-using Pantheon;
 
 namespace Pantheon.Data.Sqlite
 {

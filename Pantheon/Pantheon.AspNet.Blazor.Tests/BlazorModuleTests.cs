@@ -1,7 +1,5 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Hosting;
-using Pantheon.AspNet.Blazor;
-using Pantheon.AspNet;
 using Xunit;
 
 namespace Pantheon.AspNet.Blazor.Tests;

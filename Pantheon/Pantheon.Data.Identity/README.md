@@ -48,6 +48,8 @@ Install the EF Core provider package used by your context (for example,
 relationships or migrations in the context. The context type must include the
 Identity entities and keys compatible with `TUser`.
 
-`IdentityModule<TUser>` registers Identity Core and authentication services.
-This package's EF module adds the corresponding Entity Framework stores. It
-does not add database migrations, endpoints, or account UI.
+`IdentityModule<TUser>` registers Identity Core, the sign-in manager, the
+application cookie scheme, authorization services, and authentication and
+authorization middleware. This package's EF module adds the corresponding
+Entity Framework stores. The EF module does not add database migrations,
+endpoints, or account UI.

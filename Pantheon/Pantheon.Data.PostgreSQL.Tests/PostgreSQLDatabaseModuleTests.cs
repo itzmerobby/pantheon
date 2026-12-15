@@ -1,8 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon.Data;
-using Pantheon.Data.PostgreSQL;
-using Pantheon;
 using Pantheon.AspNet;
 using Xunit;
 

@@ -28,4 +28,8 @@
   <Project Path="Pantheon.Caching.Hybrid.Tests/Pantheon.Caching.Hybrid.Tests.csproj" />
   <Project Path="Pantheon.Logging/Pantheon.Logging.csproj" />
   <Project Path="Pantheon.Logging.Sentry/Pantheon.Logging.Sentry.csproj" />
+  <Project Path="Pantheon.ErrorReporting/Pantheon.ErrorReporting.csproj" />
+  <Project Path="Pantheon.ErrorReporting.Tests/Pantheon.ErrorReporting.Tests.csproj" />
+  <Project Path="Pantheon.ErrorReporting.Sentry/Pantheon.ErrorReporting.Sentry.csproj" />
+  <Project Path="Pantheon.ErrorReporting.Sentry.Tests/Pantheon.ErrorReporting.Sentry.Tests.csproj" />
 </Solution>

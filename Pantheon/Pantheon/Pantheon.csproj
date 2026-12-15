@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon</PackageId>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <Authors>itzmerobby</Authors>
     <Description>Core modular application abstractions and Generic Host integration for .NET.</Description>
     <PackageTags>modular;modules;plugins;architecture;hosting;dependency-injection</PackageTags>

@@ -70,4 +70,5 @@ as `Pantheon.AspNet.Blazor` and `Pantheon.AspNet.Identity` use the concrete
 - [`Pantheon.AspNet.Blazor`](../Pantheon.AspNet.Blazor/README.md) adds Razor
   Components endpoints and render modes.
 - [`Pantheon.AspNet.Identity`](../Pantheon.AspNet.Identity/README.md) adds
-  Identity services and authentication middleware.
+  ASP.NET Core Identity services with configurable authentication and
+  authorization.

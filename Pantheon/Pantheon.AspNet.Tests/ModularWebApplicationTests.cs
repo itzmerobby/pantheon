@@ -1,4 +1,3 @@
-using Pantheon.AspNet;
 using Microsoft.Extensions.DependencyInjection;
 using Pantheon.Common;
 using Xunit;

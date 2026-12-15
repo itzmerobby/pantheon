@@ -3,8 +3,6 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using StackExchange.Redis;
-using Pantheon;
-using Pantheon.Caching;
 
 namespace Pantheon.Caching.Redis
 {

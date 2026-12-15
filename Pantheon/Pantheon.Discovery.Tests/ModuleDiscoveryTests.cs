@@ -1,4 +1,3 @@
-using Pantheon.Discovery;
 using Pantheon.Discovery.Fixtures;
 using Pantheon.Common;
 using Microsoft.Extensions.DependencyInjection;

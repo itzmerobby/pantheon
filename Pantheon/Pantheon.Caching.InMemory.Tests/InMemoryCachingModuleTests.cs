@@ -1,8 +1,5 @@
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon;
-using Pantheon.Caching;
-using Pantheon.Caching.InMemory;
 using Pantheon.AspNet;
 using Xunit;
 

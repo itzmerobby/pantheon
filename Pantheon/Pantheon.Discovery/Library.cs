@@ -1,6 +1,5 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using Pantheon;
 using Pantheon.Common;
 
 namespace Pantheon.Discovery

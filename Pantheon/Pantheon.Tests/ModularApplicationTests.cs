@@ -65,6 +65,45 @@ namespace Pantheon.Tests
         }
 
         [Fact]
+        public void InlineModule_InvokesCallbacksInLifecycleOrderAndReportsDependencies()
+        {
+            var events = new List<string>();
+            var application = new ModularApplication<TestApplication, TestApplicationBuilder>(
+                new TestApplicationBuilder(events))
+                .AddModule(new RequiredModule(events))
+                .AddModule(new InlineModule<TestApplication, TestApplicationBuilder>(
+                    configureBuilder: _ => events.Add("inline:configure-builder"),
+                    configureApplication: _ => events.Add("inline:configure-application"),
+                    dependencies: [typeof(RequiredModule)]));
+
+            application.Run();
+
+            Assert.Equal(
+                [
+                    "required:configure-builder",
+                    "inline:configure-builder",
+                    "build",
+                    "required:configure-application",
+                    "inline:configure-application",
+                    "run"
+                ],
+                events);
+        }
+
+        [Fact]
+        public void InlineModule_AllowsOmittingCallbacksAndDependencies()
+        {
+            var events = new List<string>();
+            var application = new ModularApplication<TestApplication, TestApplicationBuilder>(
+                new TestApplicationBuilder(events))
+                .AddModule(new InlineModule<TestApplication, TestApplicationBuilder>());
+
+            application.Run();
+
+            Assert.Equal(["build", "run"], events);
+        }
+
+        [Fact]
         public void Run_RejectsAnApplicationWithoutModulesBeforeBuilding()
         {
             var builder = new TestApplicationBuilder([]);

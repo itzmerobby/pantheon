@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon;
 using Pantheon.AspNet;
 using Pantheon.AspNet.Identity;
 

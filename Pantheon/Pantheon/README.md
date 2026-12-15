@@ -83,6 +83,20 @@ application.AddModule<CacheModule, CacheConfiguration>(
     configuration => configuration.SetCapacity(500));
 ```
 
+For small modules, use `InlineModule<TApplication, TBuilder>` to supply lifecycle
+callbacks and optional dependencies without defining a separate class:
+
+```csharp
+application.AddModule(new InlineModule<MyApplication, MyApplicationBuilder>(
+    configureBuilder: builder => builder.Services.AddSingleton<GreetingService>(),
+    configureApplication: app => app.MapGreetingEndpoint(),
+    dependencies: [typeof(OtherModule)]));
+```
+
+Omitted callbacks do nothing, and omitted dependencies default to an empty list.
+Inline modules participate in registration order and dependency validation like
+any other module.
+
 `RunAsync` accepts a cancellation token and propagates cancellation. Other
 failures detected by Pantheon's composition pipeline are reported as
 `PantheonPackageException`; inspect its `Code` property for a stable

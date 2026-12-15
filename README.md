@@ -5,7 +5,7 @@
 | [Pantheon](Pantheon/Pantheon/README.md) | Core application and module abstractions, lifecycle orchestration, and configurable modules. |
 | [Pantheon.Common](Pantheon/Pantheon.Common/README.md) | Shared package exception type with stable error codes. |
 | [Pantheon.AspNet](Pantheon/Pantheon.AspNet/README.md) | ASP.NET Core `WebApplication` and builder adapters for Pantheon. |
-| [Pantheon.AspNet.Identity](Pantheon/Pantheon.AspNet.Identity/README.md) | ASP.NET Core Identity services and authentication middleware modules. |
+| [Pantheon.AspNet.Identity](Pantheon/Pantheon.AspNet.Identity/README.md) | ASP.NET Core Identity services with configurable authentication and authorization. |
 | [Pantheon.AspNet.Blazor](Pantheon/Pantheon.AspNet.Blazor/README.md) | Razor Components endpoint and render-mode integration for ASP.NET Core. |
 | [Pantheon.Discovery](Pantheon/Pantheon.Discovery/README.md) | Assembly-based module discovery, dependency ordering, and registration. |
 | [Pantheon.Data](Pantheon/Pantheon.Data/README.md) | Shared configuration contracts for EF Core database modules. |
@@ -18,6 +18,8 @@
 | [Pantheon.Caching.Hybrid](Pantheon/Pantheon.Caching.Hybrid/README.md) | L1 local and L2 external cache composition with TTL-aware backfill. |
 | [Pantheon.Logging](Pantheon/Pantheon.Logging/README.md) | `Microsoft.Extensions.Logging` configuration module. |
 | [Pantheon.Logging.Sentry](Pantheon/Pantheon.Logging.Sentry/README.md) | Sentry logging and ASP.NET Core SDK integration. |
+| [Pantheon.ErrorReporting](Pantheon/Pantheon.ErrorReporting/README.md) | Provider-neutral error reporting contracts and no-op implementation. |
+| [Pantheon.ErrorReporting.Sentry](Pantheon/Pantheon.ErrorReporting.Sentry/README.md) | Sentry error reporting provider and ASP.NET Core integration. |
 
 # Maintainer guide
 

@@ -1,13 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Pantheon;
 using Pantheon.AspNet;
-using Pantheon.Logging;
-using Sentry;
 using Sentry.AspNetCore;
 using Sentry.Extensions.Logging;
 using Microsoft.AspNetCore.Builder;
-using Sentry.Extensions.Hosting;
 using Microsoft.Extensions.Hosting;
 
 namespace Pantheon.Logging.Sentry

@@ -1,8 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Caching.Memory;
-using Pantheon;
-using Pantheon.Caching;
 
 namespace Pantheon.Caching.InMemory
 {

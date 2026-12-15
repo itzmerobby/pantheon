@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Pantheon.AspNet;
 using Pantheon.AspNet.Identity;
-using Pantheon.Data.Identity;
 using Xunit;
 
 namespace Pantheon.Data.Identity.Tests;

@@ -12,10 +12,10 @@
 
     <IsPackable>true</IsPackable>
     <PackageId>Pantheon.AspNet.Identity</PackageId>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <Authors>itzmerobby</Authors>
     <Description>ASP.NET Core Identity integration for Pantheon applications.</Description>
-    <PackageTags>identity;authentication;authorization;aspnetcore;modular</PackageTags>
+    <PackageTags>identity;aspnetcore;modular</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/itzmerobby/pantheon</PackageProjectUrl>

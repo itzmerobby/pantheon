@@ -1,11 +1,7 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Components.WebAssembly.Server;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon;
-using Pantheon.AspNet;
 
 namespace Pantheon.AspNet.Blazor
 {

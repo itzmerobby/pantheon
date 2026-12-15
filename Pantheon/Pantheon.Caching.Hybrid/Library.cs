@@ -1,7 +1,5 @@
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon;
-using Pantheon.Caching;
 
 namespace Pantheon.Caching.Hybrid
 {

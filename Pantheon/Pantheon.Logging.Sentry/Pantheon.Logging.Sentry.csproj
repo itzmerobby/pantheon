@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="..\Pantheon.Logging\Pantheon.Logging.csproj" />
+    <ProjectReference Include="..\Pantheon.AspNet\Pantheon.AspNet.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Logging.Sentry</PackageId>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <Authors>itzmerobby</Authors>
     <Description>Sentry logging module for Pantheon applications.</Description>
     <PackageTags>logging;sentry;error-monitoring;modularity</PackageTags>
@@ -31,7 +31,6 @@
   <ItemGroup>
     <PackageReference Include="Sentry.AspNetCore" Version="7.0.1" />
     <PackageReference Include="Sentry.Extensions.Logging" Version="7.0.1" />
-    <PackageReference Include="Sentry.Extensions.Hosting" Version="7.0.1" />
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>

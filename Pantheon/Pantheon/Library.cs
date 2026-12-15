@@ -87,6 +87,49 @@ namespace Pantheon
     }
 
     /// <summary>
+    /// Defines a module using inline callbacks instead of a dedicated module class.
+    /// </summary>
+    /// <typeparam name="TApplication">The application type being composed.</typeparam>
+    /// <typeparam name="TBuilder">The builder type that produces the application.</typeparam>
+    public sealed class InlineModule<TApplication, TBuilder> : IModule<TApplication, TBuilder>
+      where TApplication : class, IApplication
+      where TBuilder : IApplicationBuilder<TApplication>
+    {
+        private readonly Action<TBuilder>? configureBuilder;
+        private readonly Action<TApplication>? configureApplication;
+        private readonly Type[] dependencies;
+
+        /// <summary>
+        /// Creates an inline module with optional lifecycle callbacks and dependencies.
+        /// </summary>
+        /// <param name="configureBuilder">Configures the application builder before it is built.</param>
+        /// <param name="configureApplication">Configures the built application.</param>
+        /// <param name="dependencies">The module types this module depends on.</param>
+        public InlineModule(
+            Action<TBuilder>? configureBuilder = null,
+            Action<TApplication>? configureApplication = null,
+            IEnumerable<Type>? dependencies = null)
+        {
+            this.configureBuilder = configureBuilder;
+            this.configureApplication = configureApplication;
+            this.dependencies = dependencies?.ToArray() ?? [];
+        }
+
+        /// <inheritdoc />
+        public Type[] Dependencies => [.. dependencies];
+
+        /// <summary>Runs the builder configuration callback, if provided.</summary>
+        /// <param name="builder">The builder that will produce the application.</param>
+        public void ConfigureBuilder(TBuilder builder) =>
+            configureBuilder?.Invoke(builder);
+
+        /// <summary>Runs the application configuration callback, if provided.</summary>
+        /// <param name="app">The built application.</param>
+        public void ConfigureApplication(TApplication app) =>
+            configureApplication?.Invoke(app);
+    }
+
+    /// <summary>
     /// Applies convention-based configuration to a configurable module.
     /// </summary>
     /// <typeparam name="TFluentConfiguration">The module's configuration type.</typeparam>

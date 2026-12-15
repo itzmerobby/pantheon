@@ -40,6 +40,13 @@
                 "Pantheon.Logging",
                 "Pantheon.Logging.Sentry"
             ]
+        },
+        {
+            "group": "Pantheon",
+            "packages": [
+                "Pantheon.ErrorReporting",
+                "Pantheon.ErrorReporting.Sentry"
+            ]
         }
     ]
 }

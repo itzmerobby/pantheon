@@ -1,10 +1,10 @@
 # Pantheon.AspNet.Identity
 
-`Pantheon.AspNet.Identity` integrates ASP.NET Core Identity services and
-authentication middleware with a Pantheon ASP.NET Core application.
-`IdentityModule<TUser>` registers Identity Core, the sign-in manager, and the
-application cookie scheme. It does not choose or register a user store; add
-the store implementation your application needs.
+`Pantheon.AspNet.Identity` integrates ASP.NET Core Identity services with a
+Pantheon ASP.NET Core application.
+`IdentityModule<TUser>` registers Identity Core, the sign-in manager, an
+application cookie scheme, authorization services, and authentication and
+authorization middleware. It does not choose or register a user store.
 
 ```shell
 dotnet add package Pantheon.AspNet.Identity
@@ -29,25 +29,25 @@ application.AddModule<IdentityModule<AppUser>, IdentityFluentConfiguration>(
     configuration => configuration
         .ConfigureIdentity(options =>
             options.Password.RequireDigit = true)
+        .ConfigureAuthentication(options =>
+            options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme)
         .ConfigureApplicationCookie(options =>
-            options.Cookie.Name = "my-app"));
+            options.Cookie.Name = "my-app")
+        .ConfigureAuthorization(options =>
+            options.AddPolicy("admin", policy =>
+                policy.RequireRole("Admin"))));
 
 await application.RunAsync();
 
 sealed class AppUser : IdentityUser;
 ```
 
-The module configures `IdentityOptions` through `ConfigureIdentity` and
-`CookieAuthenticationOptions` through `ConfigureApplicationCookie`. Each
-callback is optional and can be registered more than once.
-
-The generic module adds authentication and authorization middleware to the
-built application. Ensure any application-specific middleware and routes that
-depend on the authenticated principal are ordered accordingly.
-
-`IdentityModule` without a user type only adds the authentication and
-authorization middleware. It does not register Identity services or user
-stores. Use `IdentityModule<TUser>` for the usual Identity setup.
+The module exposes optional callbacks for `IdentityOptions`,
+`AuthenticationOptions`, `CookieAuthenticationOptions`, and
+`AuthorizationOptions`. Each callback can be registered more than once. The
+module configures authentication before authorization middleware; register
+application middleware and routes that depend on the authenticated principal
+after the module.
 
 ## Add a user store
 
@@ -57,6 +57,6 @@ Identity `DbContext`, and register
 `IdentityEntityFrameworkModule<TUser, TDbContext>`. The DbContext must already
 be registered with the host's service collection.
 
-The package targets .NET 10 and uses ASP.NET Core's Identity and authentication
-APIs. Password management, sign-in endpoints, authorization policies, and
+The package targets .NET 10 and uses ASP.NET Core Identity, authentication, and
+authorization APIs. Password management, sign-in endpoints, and
 application-specific account flows remain the responsibility of your app.

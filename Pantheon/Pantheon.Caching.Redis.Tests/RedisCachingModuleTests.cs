@@ -1,7 +1,5 @@
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
-using Pantheon.Caching;
-using Pantheon.Caching.Redis;
 using Pantheon.AspNet;
 using Xunit;
 
