@@ -32,4 +32,12 @@
   <Project Path="Pantheon.ErrorReporting.Tests/Pantheon.ErrorReporting.Tests.csproj" />
   <Project Path="Pantheon.ErrorReporting.Sentry/Pantheon.ErrorReporting.Sentry.csproj" />
   <Project Path="Pantheon.ErrorReporting.Sentry.Tests/Pantheon.ErrorReporting.Sentry.Tests.csproj" />
+  <Project Path="Pantheon.Mail/Pantheon.Mail.csproj" />
+  <Project Path="Pantheon.Mail.Brevo/Pantheon.Mail.Brevo.csproj" />
+  <Project Path="Pantheon.Mail.Resend/Pantheon.Mail.Resend.csproj" />
+  <Project Path="Pantheon.Mail.Tests/Pantheon.Mail.Tests.csproj" />
+  <Project Path="Pantheon.AspNet.Identity.MailIntegration/Pantheon.AspNet.Identity.MailIntegration.csproj" />
+  <Project Path="Pantheon.AspNet.Identity.MailIntegration.Tests/Pantheon.AspNet.Identity.MailIntegration.Tests.csproj" />
+  <Project Path="Pantheon.Mail.DataQuotaStore/Pantheon.Mail.DataQuotaStore.csproj" />
+  <Project Path="Pantheon.Mail.DataQuotaStore.Tests/Pantheon.Mail.DataQuotaStore.Tests.csproj" />
 </Solution>

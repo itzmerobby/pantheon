@@ -60,3 +60,7 @@ be registered with the host's service collection.
 The package targets .NET 10 and uses ASP.NET Core Identity, authentication, and
 authorization APIs. Password management, sign-in endpoints, and
 application-specific account flows remain the responsibility of your app.
+
+To send Identity confirmation and password-reset emails through
+`Pantheon.Mail.IMailSender`, install
+[`Pantheon.AspNet.Identity.MailIntegration`](../Pantheon.AspNet.Identity.MailIntegration/README.md).

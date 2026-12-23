@@ -93,3 +93,4 @@ sealed class AppUser : IdentityUser;
 
 - `Pantheon.AspNet` — required host types `ModularWebApplication` and `ModularWebApplicationBuilder`.
 - `Pantheon.Data.Identity` — provides `IdentityEntityFrameworkModule<TUser, TDbContext>` for EF Core Identity stores; it declares `Dependencies => [typeof(IdentityModule<TUser>)]`, so both modules must be registered and the Identity `DbContext` must already be registered with `builder.Services` (with an EF Core provider such as `Microsoft.EntityFrameworkCore.Sqlite`).
+- `Pantheon.AspNet.Identity.MailIntegration` — bridges `Pantheon.Mail.IMailSender` to the generic and non-generic ASP.NET Core Identity email sender interfaces.

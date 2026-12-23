@@ -41,6 +41,15 @@
                 "Pantheon.ErrorReporting",
                 "Pantheon.ErrorReporting.Sentry"
             ]
+        },
+        {
+            "packages": [
+                "Pantheon.Mail",
+                "Pantheon.Mail.Brevo",
+                "Pantheon.Mail.Resend",
+                "Pantheon.AspNet.Identity.MailIntegration",
+                "Pantheon.Mail.DataQuotaStore"
+            ]
         }
     ]
 }
