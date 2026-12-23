@@ -46,6 +46,7 @@
             "packages": [
                 "Pantheon.Mail",
                 "Pantheon.Mail.Brevo",
+                "Pantheon.Mail.Smtp",
                 "Pantheon.Mail.Resend",
                 "Pantheon.AspNet.Identity.MailIntegration",
                 "Pantheon.Mail.DataQuotaStore"

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Common</PackageId>
-    <Version>1.0.6</Version>
+    <Version>1.0.9</Version>
     <Authors>itzmerobby</Authors>
     <Description>Shared exception types for Pantheon packages, independent of application runtimes.</Description>
     <PackageTags>pantheon;common;exceptions</PackageTags>

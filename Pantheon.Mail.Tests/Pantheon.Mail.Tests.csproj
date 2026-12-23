@@ -20,6 +20,7 @@
     <ProjectReference Include="..\Pantheon.AspNet\Pantheon.AspNet.csproj" />
     <ProjectReference Include="..\Pantheon.Mail\Pantheon.Mail.csproj" />
     <ProjectReference Include="..\Pantheon.Mail.Brevo\Pantheon.Mail.Brevo.csproj" />
+    <ProjectReference Include="..\Pantheon.Mail.Smtp\Pantheon.Mail.Smtp.csproj" />
     <ProjectReference Include="..\Pantheon.Mail.Resend\Pantheon.Mail.Resend.csproj" />
   </ItemGroup>
 </Project>

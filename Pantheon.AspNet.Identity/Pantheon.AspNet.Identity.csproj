@@ -12,7 +12,7 @@
 
     <IsPackable>true</IsPackable>
     <PackageId>Pantheon.AspNet.Identity</PackageId>
-    <Version>1.0.6</Version>
+    <Version>1.0.9</Version>
     <Authors>itzmerobby</Authors>
     <Description>ASP.NET Core Identity integration for Pantheon applications.</Description>
     <PackageTags>identity;aspnetcore;modular</PackageTags>

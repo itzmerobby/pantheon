@@ -34,6 +34,7 @@
   <Project Path="Pantheon.ErrorReporting.Sentry.Tests/Pantheon.ErrorReporting.Sentry.Tests.csproj" />
   <Project Path="Pantheon.Mail/Pantheon.Mail.csproj" />
   <Project Path="Pantheon.Mail.Brevo/Pantheon.Mail.Brevo.csproj" />
+  <Project Path="Pantheon.Mail.Smtp/Pantheon.Mail.Smtp.csproj" />
   <Project Path="Pantheon.Mail.Resend/Pantheon.Mail.Resend.csproj" />
   <Project Path="Pantheon.Mail.Tests/Pantheon.Mail.Tests.csproj" />
   <Project Path="Pantheon.AspNet.Identity.MailIntegration/Pantheon.AspNet.Identity.MailIntegration.csproj" />

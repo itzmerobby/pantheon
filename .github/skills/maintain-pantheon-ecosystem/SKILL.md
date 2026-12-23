@@ -39,6 +39,7 @@ Skill naming (`library-ref-[library]` per `.github/copilot-instructions.md`): lo
 | `Pantheon.ErrorReporting.Sentry` | `library-ref-pantheon-error-reporting-sentry` |
 | `Pantheon.Mail` | `library-ref-pantheon-mail` |
 | `Pantheon.Mail.Brevo` | `library-ref-pantheon-mail-brevo` |
+| `Pantheon.Mail.Smtp` | `library-ref-pantheon-mail-smtp` |
 | `Pantheon.Mail.Resend` | `library-ref-pantheon-mail-resend` |
 | `Pantheon.AspNet.Identity.MailIntegration` | `library-ref-pantheon-aspnet-identity-mail-integration` |
 | `Pantheon.Mail.DataQuotaStore` | `library-ref-pantheon-mail-data-quota-store` |
@@ -58,7 +59,7 @@ Skill naming (`library-ref-[library]` per `.github/copilot-instructions.md`): lo
 ## Package structure conventions
 
 - One project per installable package; implementation lives in `Library.cs`, nullable reference types enabled, implicit usings enabled, `net10.0`.
-- All package projects share one version (currently `1.0.6`). Do not bump a single package independently.
+- All package projects share one version (currently `1.0.8`). Do not bump a single package independently.
 - Package metadata in every `.csproj`: `PackageId`, `Version`, `Authors`, `Description`, `PackageTags`, `PackageLicenseExpression` (MIT), `PackageReadmeFile`, `PackageProjectUrl`, `RepositoryUrl`, `RepositoryType`, `GenerateDocumentationFile`, `IncludeSymbols`, `SymbolPackageFormat` (`snupkg`), `PublishRepositoryUrl`, `EmbedUntrackedSources`.
 - Keep dependencies acyclic and layered: `Pantheon.Common` → `Pantheon` → `Pantheon.AspNet` → ASP.NET integrations; `Pantheon.Data` → provider modules; `Pantheon.Caching` → provider modules; `Pantheon.Logging` / `Pantheon.ErrorReporting` → Sentry providers; `Pantheon.Mail` → mail provider modules and integrations. Modules that depend on other modules declare exact concrete types in `Dependencies` and must be registered explicitly.
 - Composition errors use `Pantheon.Common.PantheonPackageException` with stable `PANTHEONMOD*` codes: `000001`–`000025` for `Pantheon` (`000015`/`000016` belong to `Pantheon.AspNet`), `000101`–`000120` for `Pantheon.Discovery`. Never reuse or renumber an existing code; allocate the next unused code in the relevant range, preserve user exceptions as `InnerException`, and document new codes in the matching `library-ref` skill's error table.

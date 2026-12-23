@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Discovery</PackageId>
-    <Version>1.0.6</Version>
+    <Version>1.0.9</Version>
     <Authors>itzmerobby</Authors>
     <Description>Assembly discovery and dependency ordering for Pantheon modules.</Description>
     <PackageTags>modular;modules;discovery;dependency-ordering</PackageTags>

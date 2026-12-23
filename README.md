@@ -22,6 +22,7 @@
 | [Pantheon.ErrorReporting.Sentry](Pantheon.ErrorReporting.Sentry/README.md) | Sentry error reporting provider and ASP.NET Core integration. |
 | [Pantheon.Mail](Pantheon.Mail/README.md) | Provider-neutral email contracts, ordered failover, quota decoration, and sender module. |
 | [Pantheon.Mail.Brevo](Pantheon.Mail.Brevo/README.md) | Brevo transactional email provider module. |
+| [Pantheon.Mail.Smtp](Pantheon.Mail.Smtp/README.md) | Generic SMTP email provider, suitable for Mailpit in development. |
 | [Pantheon.Mail.Resend](Pantheon.Mail.Resend/README.md) | Resend email provider module. |
 | [Pantheon.AspNet.Identity.MailIntegration](Pantheon.AspNet.Identity.MailIntegration/README.md) | ASP.NET Core Identity sender adapter for Pantheon.Mail. |
 | [Pantheon.Mail.DataQuotaStore](Pantheon.Mail.DataQuotaStore/README.md) | EF Core relational persistent email quota store. |

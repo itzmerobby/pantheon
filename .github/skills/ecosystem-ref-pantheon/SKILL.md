@@ -5,7 +5,7 @@ description: Index of the Pantheon .NET modular application ecosystem for consum
 
 # Pantheon Ecosystem Reference
 
-Pantheon is a suite of 23 independently installable .NET 10 (`net10.0`) NuGet packages for composing applications from independent, two-phase modules:
+Pantheon is a suite of 24 independently installable .NET 10 (`net10.0`) NuGet packages for composing applications from independent, two-phase modules:
 
 1. `ConfigureBuilder` — register services, options, and host integrations before `Build()`.
 2. `ConfigureApplication` — register middleware, routes, and endpoints after `Build()`.
@@ -36,6 +36,7 @@ This skill is the ecosystem map for **consumer coding agents**. Load the specifi
 | Sentry `IErrorReporter` provider | `Pantheon.ErrorReporting.Sentry` | `library-ref-pantheon-error-reporting-sentry` |
 | Provider-neutral mail contracts and ordered sender | `Pantheon.Mail` | `library-ref-pantheon-mail` |
 | Brevo transactional email provider module | `Pantheon.Mail.Brevo` (+ `Pantheon.Mail`) | `library-ref-pantheon-mail-brevo` |
+| Generic SMTP email provider | `Pantheon.Mail.Smtp` (+ `Pantheon.Mail`) | `library-ref-pantheon-mail-smtp` |
 | Resend email provider module | `Pantheon.Mail.Resend` (+ `Pantheon.Mail`) | `library-ref-pantheon-mail-resend` |
 | ASP.NET Core Identity email sender adapter | `Pantheon.AspNet.Identity.MailIntegration` (+ `Pantheon.AspNet.Identity`, `Pantheon.Mail`) | `library-ref-pantheon-aspnet-identity-mail-integration` |
 | EF Core relational email quota store | `Pantheon.Mail.DataQuotaStore` (+ `Pantheon.Mail`) | `library-ref-pantheon-mail-data-quota-store` |
@@ -104,6 +105,7 @@ Host column values: **Contracts** (no module class), **Generic** (`IApplication`
 | --- | --- | --- | --- | --- |
 | `Pantheon.Mail` | [library-ref-pantheon-mail](../library-ref-pantheon-mail/SKILL.md) | `IEmailProvider`, `IMailSender`, `EmailMessage`, `SendResult`, `MailModule` | Generic | Provider-neutral mail contracts, ordered failover, fake provider, and quota decorator. |
 | `Pantheon.Mail.Brevo` | [library-ref-pantheon-mail-brevo](../library-ref-pantheon-mail-brevo/SKILL.md) | `BrevoMailModule`, `BrevoMailFluentConfiguration`, `BrevoEmailProvider` | Generic | Registers one or more Brevo transactional email providers. |
+| `Pantheon.Mail.Smtp` | [library-ref-pantheon-mail-smtp](../library-ref-pantheon-mail-smtp/SKILL.md) | `SmtpMailModule`, `SmtpMailFluentConfiguration`, `SmtpEmailProvider` | Generic | Sends email to a configurable SMTP server; environment checks are left to the application. |
 | `Pantheon.Mail.Resend` | [library-ref-pantheon-mail-resend](../library-ref-pantheon-mail-resend/SKILL.md) | `ResendMailModule`, `ResendMailFluentConfiguration`, `ResendEmailProvider` | Generic | Registers one or more Resend email providers. |
 | `Pantheon.Mail.DataQuotaStore` | [library-ref-pantheon-mail-data-quota-store](../library-ref-pantheon-mail-data-quota-store/SKILL.md) | `DataQuotaDbContext`, `DataQuotaStoreModule`, `DataQuotaStore` | Generic | Implements persistent quota reservations using EF Core relational transactions. |
 
@@ -129,6 +131,7 @@ Pantheon.Common
               └── Pantheon.Caching.Hybrid
         └── Pantheon.Mail
               ├── Pantheon.Mail.Brevo
+              ├── Pantheon.Mail.Smtp
               └── Pantheon.Mail.Resend
               ├── Pantheon.Mail.DataQuotaStore
               └── Pantheon.AspNet.Identity.MailIntegration (+ Pantheon.AspNet.Identity)
@@ -160,7 +163,7 @@ await application.RunAsync();
 - **Order-sensitive module pairs:**
   - `InMemoryCachingModule` (`ILocalCache`) and `RedisCachingModule` (`IExternalCache`) **must** be registered before `HybridCachingModule`. This is enforced by a DI registration check (`InvalidOperationException`), not `Dependencies`.
   - `IdentityModule<TUser>` **must** be registered with `IdentityEntityFrameworkModule<TUser, TDbContext>` (declared in `Dependencies`), and `TDbContext` must already be registered in DI. Register auth-dependent middleware and routes **after** `IdentityModule<TUser>`.
-  - `MailModule` **must** be registered before `BrevoMailModule` or `ResendMailModule`; provider modules declare this dependency. Their registered providers are tried in module/configuration order; only `Unavailable` and `Unknown` results fail over.
+  - `MailModule` **must** be registered before `BrevoMailModule`, `SmtpMailModule`, or `ResendMailModule`; provider modules declare this dependency. Their registered providers are tried in module/configuration order; only `Unavailable` and `Unknown` results fail over. `SmtpMailModule` does not guard registration by environment; the application owns that condition.
   - `IdentityMailIntegrationModule<TUser>` requires both `IdentityModule<TUser>` and `MailModule`. `DataQuotaStoreModule` requires `MailModule` and a `DataQuotaDbContext` already registered through the application's chosen relational database module.
 - **Host path differences in Sentry modules:**
   - `SentryLoggingModule`: `UseDsn` and `ConfigureAspNetCore` apply **only** on the `ModularWebApplicationBuilder` path; the generic `IApplication` path only invokes `ConfigureLogging`.

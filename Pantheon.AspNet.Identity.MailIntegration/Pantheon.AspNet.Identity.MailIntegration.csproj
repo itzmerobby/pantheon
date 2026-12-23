@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.AspNet.Identity.MailIntegration</PackageId>
-    <Version>1.0.6</Version>
+    <Version>1.0.9</Version>
     <Authors>itzmerobby</Authors>
     <Description>ASP.NET Core Identity email sender integration for Pantheon.Mail.</Description>
     <PackageTags>identity;aspnetcore;email;mail;modularity</PackageTags>
