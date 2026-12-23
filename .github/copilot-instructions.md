@@ -18,7 +18,7 @@ Available languages: csharp, javascript
 
 `library-ref-[library]` - The user's guide on using a certain library.
 
-Note: `library` here is always kebab case. For the case of C#, since package names are pascal case, we must first convert the package name into kebab case. Package names such as `Pantheon.Modularity` becomes `library-ref-pantheon-modularity`. For cases of scoped names in the npm ecosystem, drop the `@` and `/` entirely, for example, `@tanstack/react-query` becomes `library-ref-tanstack-react-query`.
+Note: `library` here is always kebab case. For the case of C#, since package names are pascal case, we must first convert the package name into kebab case. Package names such as `Pantheon.Caching` becomes `library-ref-pantheon-caching`. For cases of scoped names in the npm ecosystem, drop the `@` and `/` entirely, for example, `@tanstack/react-query` becomes `library-ref-tanstack-react-query`.
 
 If a library reference skill is missing, you may use other ways of getting references (such as via github / package managers / other callable tools).
 
@@ -32,7 +32,7 @@ Please refer to the skill `summarize-code-changes`.
 `terminal-[terminal]` - The user's guide on running commands in a given terminal.
 
 Available runtimes: nodejs
-Available terminals: powershell (not pwsh / powershell core)
+Available terminals: shp (shell plus: portable pwsh 7 with custom profile)
 
 ## Tools
 

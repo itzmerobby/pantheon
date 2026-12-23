@@ -1,0 +1,25 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/bin": true,
+        "**/obj": true,
+        "**/node_module": true
+    },
+    "terminal.integrated.env.windows": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+    },
+    "terminal.integrated.profiles.windows": {
+        "Shell Plus": {
+            "args": [],
+            "path": "shp",
+            "icon": "bracket"
+        }
+    },
+    "terminal.integrated.tabs.title": "${sequence}",
+    "terminal.integrated.defaultProfile.windows": "Shell Plus"
+}

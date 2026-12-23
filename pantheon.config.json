@@ -1,13 +1,11 @@
 {
     "packages": [
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon.Common"
             ]
         },
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon",
                 "Pantheon.AspNet",
@@ -17,7 +15,6 @@
             ]
         },
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon.Data",
                 "Pantheon.Data.Sqlite",
@@ -26,7 +23,6 @@
             ]
         },
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon.Caching",
                 "Pantheon.Caching.InMemory",
@@ -35,14 +31,12 @@
             ]
         },
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon.Logging",
                 "Pantheon.Logging.Sentry"
             ]
         },
         {
-            "group": "Pantheon",
             "packages": [
                 "Pantheon.ErrorReporting",
                 "Pantheon.ErrorReporting.Sentry"

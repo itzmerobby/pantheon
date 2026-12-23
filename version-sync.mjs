@@ -28,9 +28,9 @@ if (options.help) {
     const config = JSON.parse(
       await readFile(path.join(root, "pantheon.config.json"), "utf8"),
     );
-    const projectPaths = config.packages.flatMap(({ group, packages }) =>
+    const projectPaths = config.packages.flatMap(({ packages }) =>
       packages.map((packageName) =>
-        path.join(root, group, packageName, `${packageName}.csproj`),
+        path.join(root, packageName, `${packageName}.csproj`),
       ),
     );
 

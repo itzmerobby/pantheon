@@ -2,24 +2,24 @@
 
 | Package | Purpose |
 | --- | --- |
-| [Pantheon](Pantheon/Pantheon/README.md) | Core application and module abstractions, lifecycle orchestration, and configurable modules. |
-| [Pantheon.Common](Pantheon/Pantheon.Common/README.md) | Shared package exception type with stable error codes. |
-| [Pantheon.AspNet](Pantheon/Pantheon.AspNet/README.md) | ASP.NET Core `WebApplication` and builder adapters for Pantheon. |
-| [Pantheon.AspNet.Identity](Pantheon/Pantheon.AspNet.Identity/README.md) | ASP.NET Core Identity services with configurable authentication and authorization. |
-| [Pantheon.AspNet.Blazor](Pantheon/Pantheon.AspNet.Blazor/README.md) | Razor Components endpoint and render-mode integration for ASP.NET Core. |
-| [Pantheon.Discovery](Pantheon/Pantheon.Discovery/README.md) | Assembly-based module discovery, dependency ordering, and registration. |
-| [Pantheon.Data](Pantheon/Pantheon.Data/README.md) | Shared configuration contracts for EF Core database modules. |
-| [Pantheon.Data.Sqlite](Pantheon/Pantheon.Data.Sqlite/README.md) | EF Core SQLite `DbContext` registration module. |
-| [Pantheon.Data.PostgreSQL](Pantheon/Pantheon.Data.PostgreSQL/README.md) | EF Core PostgreSQL `DbContext` registration module. |
-| [Pantheon.Data.Identity](Pantheon/Pantheon.Data.Identity/README.md) | Entity Framework Core stores for ASP.NET Core Identity. |
-| [Pantheon.Caching](Pantheon/Pantheon.Caching/README.md) | Cache-provider contracts based on `IDistributedCache`. |
-| [Pantheon.Caching.InMemory](Pantheon/Pantheon.Caching.InMemory/README.md) | Process-local `IDistributedCache` provider module. |
-| [Pantheon.Caching.Redis](Pantheon/Pantheon.Caching.Redis/README.md) | Redis-backed `IDistributedCache` provider module. |
-| [Pantheon.Caching.Hybrid](Pantheon/Pantheon.Caching.Hybrid/README.md) | L1 local and L2 external cache composition with TTL-aware backfill. |
-| [Pantheon.Logging](Pantheon/Pantheon.Logging/README.md) | `Microsoft.Extensions.Logging` configuration module. |
-| [Pantheon.Logging.Sentry](Pantheon/Pantheon.Logging.Sentry/README.md) | Sentry logging and ASP.NET Core SDK integration. |
-| [Pantheon.ErrorReporting](Pantheon/Pantheon.ErrorReporting/README.md) | Provider-neutral error reporting contracts and no-op implementation. |
-| [Pantheon.ErrorReporting.Sentry](Pantheon/Pantheon.ErrorReporting.Sentry/README.md) | Sentry error reporting provider and ASP.NET Core integration. |
+| [Pantheon](Pantheon/README.md) | Core application and module abstractions, lifecycle orchestration, and configurable modules. |
+| [Pantheon.Common](Pantheon.Common/README.md) | Shared package exception type with stable error codes. |
+| [Pantheon.AspNet](Pantheon.AspNet/README.md) | ASP.NET Core `WebApplication` and builder adapters for Pantheon. |
+| [Pantheon.AspNet.Identity](Pantheon.AspNet.Identity/README.md) | ASP.NET Core Identity services with configurable authentication and authorization. |
+| [Pantheon.AspNet.Blazor](Pantheon.AspNet.Blazor/README.md) | Razor Components endpoint and render-mode integration for ASP.NET Core. |
+| [Pantheon.Discovery](Pantheon.Discovery/README.md) | Assembly-based module discovery, dependency ordering, and registration. |
+| [Pantheon.Data](Pantheon.Data/README.md) | Shared configuration contracts for EF Core database modules. |
+| [Pantheon.Data.Sqlite](Pantheon.Data.Sqlite/README.md) | EF Core SQLite `DbContext` registration module. |
+| [Pantheon.Data.PostgreSQL](Pantheon.Data.PostgreSQL/README.md) | EF Core PostgreSQL `DbContext` registration module. |
+| [Pantheon.Data.Identity](Pantheon.Data.Identity/README.md) | Entity Framework Core stores for ASP.NET Core Identity. |
+| [Pantheon.Caching](Pantheon.Caching/README.md) | Cache-provider contracts based on `IDistributedCache`. |
+| [Pantheon.Caching.InMemory](Pantheon.Caching.InMemory/README.md) | Process-local `IDistributedCache` provider module. |
+| [Pantheon.Caching.Redis](Pantheon.Caching.Redis/README.md) | Redis-backed `IDistributedCache` provider module. |
+| [Pantheon.Caching.Hybrid](Pantheon.Caching.Hybrid/README.md) | L1 local and L2 external cache composition with TTL-aware backfill. |
+| [Pantheon.Logging](Pantheon.Logging/README.md) | `Microsoft.Extensions.Logging` configuration module. |
+| [Pantheon.Logging.Sentry](Pantheon.Logging.Sentry/README.md) | Sentry logging and ASP.NET Core SDK integration. |
+| [Pantheon.ErrorReporting](Pantheon.ErrorReporting/README.md) | Provider-neutral error reporting contracts and no-op implementation. |
+| [Pantheon.ErrorReporting.Sentry](Pantheon.ErrorReporting.Sentry/README.md) | Sentry error reporting provider and ASP.NET Core integration. |
 
 # Maintainer guide
 
@@ -29,8 +29,9 @@ repository map and operating guide for maintainers.
 
 ## Repository layout
 
-- `Pantheon/` contains the solution, package projects, package guides, and test
-  projects. The projects target .NET 10.
+- `Pantheon.slnx` and the `Pantheon*` directories at the repository root
+  contain the solution, package projects, package guides, and test projects.
+  The projects target .NET 10.
 - `pantheon.config.json` is the authoritative list of packages included in
   version synchronization and publishing. Update it when adding or removing a
   package.
@@ -47,9 +48,9 @@ Install the .NET 10 SDK and Node.js 20. Restore, build, and test the solution
 from the repository root:
 
 ```shell
-dotnet restore Pantheon/Pantheon.slnx
-dotnet build Pantheon/Pantheon.slnx --no-restore
-dotnet test Pantheon/Pantheon.slnx --no-build
+dotnet restore Pantheon.slnx
+dotnet build Pantheon.slnx --no-restore
+dotnet test Pantheon.slnx --no-build
 ```
 
 Keep package README examples aligned with the package APIs and add focused
