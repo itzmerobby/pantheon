@@ -98,6 +98,7 @@ namespace Pantheon.AspNet.Identity
                     FluentConfiguration.IdentityOptionsConfiguration?.Invoke(options);
                 });
             identityBuilder.AddSignInManager();
+            identityBuilder.AddDefaultTokenProviders();
 
             builder.Services
                 .AddAuthentication(
