@@ -1,6 +1,5 @@
 using System.Net;
 using System.Text.Json;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Pantheon.Mail
@@ -39,7 +38,7 @@ namespace Pantheon.Mail
     }
 
     /// <summary>
-    /// Sends email using the providers registered with <see cref="MailModule"/>.
+    /// Sends email using the providers composed for the application.
     /// </summary>
     public interface IMailSender
     {
@@ -48,44 +47,8 @@ namespace Pantheon.Mail
     }
 
     /// <summary>
-    /// Tries registered providers in registration order. Unavailable and unknown
-    /// outcomes continue to the next provider; sent and rejected outcomes stop.
-    /// </summary>
-    public sealed class CompositeEmailProvider : IMailSender
-    {
-        private readonly IReadOnlyList<IEmailProvider> providers;
-
-        /// <summary>Creates a sender over the supplied providers.</summary>
-        public CompositeEmailProvider(IEnumerable<IEmailProvider> providers)
-        {
-            ArgumentNullException.ThrowIfNull(providers);
-            this.providers = providers.ToArray();
-        }
-
-        /// <inheritdoc />
-        public async Task<SendResult> SendAsync(
-            EmailMessage message,
-            CancellationToken cancellationToken = default)
-        {
-            SendResult? lastResult = null;
-
-            foreach (var provider in providers)
-            {
-                var result = await provider.SendAsync(message, cancellationToken);
-                if (result.Status is SendStatus.Sent or SendStatus.Rejected)
-                {
-                    return result;
-                }
-
-                lastResult = result;
-            }
-
-            return lastResult ?? new SendResult(SendStatus.Unavailable, "No email providers configured");
-        }
-    }
-
-    /// <summary>
-    /// Registers the composite mail sender. Add provider modules after this module.
+    /// Marks mail support for provider modules. Register the composite mail
+    /// module from <c>Pantheon.Mail.Composite</c> to expose <see cref="IMailSender"/>.
     /// </summary>
     public sealed class MailModule : IModule<IApplication, IApplicationBuilder<IApplication>>
     {
@@ -96,9 +59,6 @@ namespace Pantheon.Mail
         public void ConfigureBuilder(IApplicationBuilder<IApplication> builder)
         {
             ArgumentNullException.ThrowIfNull(builder);
-            builder.Services.AddScoped<CompositeEmailProvider>();
-            builder.Services.AddScoped<IMailSender>(
-                services => services.GetRequiredService<CompositeEmailProvider>());
         }
 
         /// <inheritdoc />

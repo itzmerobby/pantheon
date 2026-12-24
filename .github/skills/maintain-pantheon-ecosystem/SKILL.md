@@ -38,11 +38,17 @@ Skill naming (`library-ref-[library]` per `.github/copilot-instructions.md`): lo
 | `Pantheon.ErrorReporting` | `library-ref-pantheon-error-reporting` |
 | `Pantheon.ErrorReporting.Sentry` | `library-ref-pantheon-error-reporting-sentry` |
 | `Pantheon.Mail` | `library-ref-pantheon-mail` |
+| `Pantheon.Mail.Composite` | `library-ref-pantheon-mail-composite` |
 | `Pantheon.Mail.Brevo` | `library-ref-pantheon-mail-brevo` |
 | `Pantheon.Mail.Smtp` | `library-ref-pantheon-mail-smtp` |
 | `Pantheon.Mail.Resend` | `library-ref-pantheon-mail-resend` |
 | `Pantheon.AspNet.Identity.MailIntegration` | `library-ref-pantheon-aspnet-identity-mail-integration` |
 | `Pantheon.Mail.DataQuotaStore` | `library-ref-pantheon-mail-data-quota-store` |
+| `Pantheon.Storage` | `library-ref-pantheon-storage` |
+| `Pantheon.Storage.Composite` | `library-ref-pantheon-storage-composite` |
+| `Pantheon.Storage.Local` | `library-ref-pantheon-storage-local` |
+| `Pantheon.Storage.S3` | `library-ref-pantheon-storage-s3` |
+| `Pantheon.Storage.AzureBlob` | `library-ref-pantheon-storage-azure-blob` |
 
 ## Repository map
 

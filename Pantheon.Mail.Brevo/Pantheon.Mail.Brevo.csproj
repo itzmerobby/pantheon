@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Mail.Brevo</PackageId>
-    <Version>1.0.9</Version>
+    <Version>1.0.11</Version>
     <Authors>itzmerobby</Authors>
     <Description>Brevo transactional email provider module for Pantheon applications.</Description>
     <PackageTags>email;mail;brevo;modularity</PackageTags>

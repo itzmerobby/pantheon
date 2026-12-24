@@ -58,7 +58,8 @@ public sealed class SmtpEmailProvider : IEmailProvider
 The host and sender address must be configured before configuring the module.
 `UseSmtpServer` validates the host and port; `UseSender` validates the sender
 STARTTLS and username/password credentials are optional. The module
-declares `typeof(MailModule)` as a dependency, so add `MailModule` first.
+declares `typeof(MailModule)` as a dependency, so add `MailModule` first. Add
+`CompositeMailModule` from `Pantheon.Mail.Composite` to expose `IMailSender`.
 
 ## Behavior
 

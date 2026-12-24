@@ -10,7 +10,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.ErrorReporting.Sentry</PackageId>
-    <Version>1.0.9</Version>
+    <Version>1.0.11</Version>
     <Authors>itzmerobby</Authors>
     <Description>Sentry error-reporting module for Pantheon applications.</Description>
     <PackageTags>error-reporting;sentry;exceptions;monitoring;modularity</PackageTags>

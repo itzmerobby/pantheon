@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Mail</PackageId>
-    <Version>1.0.9</Version>
+    <Version>1.0.11</Version>
     <Authors>itzmerobby</Authors>
     <Description>Provider-neutral email contracts and composition module for Pantheon applications.</Description>
     <PackageTags>email;mail;modularity</PackageTags>

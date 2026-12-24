@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Pantheon.Storage.S3</PackageId>
+    <Version>1.0.11</Version>
+    <Authors>itzmerobby</Authors>
+    <Description>S3-compatible blob storage provider module for Pantheon.Storage.</Description>
+    <PackageTags>storage;blob;s3;minio;aws;modularity</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/itzmerobby/pantheon</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/itzmerobby/pantheon</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pantheon.Storage\Pantheon.Storage.csproj" />
+    <ProjectReference Include="..\Pantheon\Pantheon.csproj" />
+    <PackageReference Include="AWSSDK.S3" Version="4.1.100.2" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

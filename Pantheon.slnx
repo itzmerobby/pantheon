@@ -33,6 +33,8 @@
   <Project Path="Pantheon.ErrorReporting.Sentry/Pantheon.ErrorReporting.Sentry.csproj" />
   <Project Path="Pantheon.ErrorReporting.Sentry.Tests/Pantheon.ErrorReporting.Sentry.Tests.csproj" />
   <Project Path="Pantheon.Mail/Pantheon.Mail.csproj" />
+  <Project Path="Pantheon.Mail.Composite/Pantheon.Mail.Composite.csproj" />
+  <Project Path="Pantheon.Mail.Composite.Tests/Pantheon.Mail.Composite.Tests.csproj" />
   <Project Path="Pantheon.Mail.Brevo/Pantheon.Mail.Brevo.csproj" />
   <Project Path="Pantheon.Mail.Smtp/Pantheon.Mail.Smtp.csproj" />
   <Project Path="Pantheon.Mail.Resend/Pantheon.Mail.Resend.csproj" />
@@ -41,4 +43,11 @@
   <Project Path="Pantheon.AspNet.Identity.MailIntegration.Tests/Pantheon.AspNet.Identity.MailIntegration.Tests.csproj" />
   <Project Path="Pantheon.Mail.DataQuotaStore/Pantheon.Mail.DataQuotaStore.csproj" />
   <Project Path="Pantheon.Mail.DataQuotaStore.Tests/Pantheon.Mail.DataQuotaStore.Tests.csproj" />
+  <Project Path="Pantheon.Storage/Pantheon.Storage.csproj" />
+  <Project Path="Pantheon.Storage.Composite/Pantheon.Storage.Composite.csproj" />
+  <Project Path="Pantheon.Storage.Composite.Tests/Pantheon.Storage.Composite.Tests.csproj" />
+  <Project Path="Pantheon.Storage.Local/Pantheon.Storage.Local.csproj" />
+  <Project Path="Pantheon.Storage.S3/Pantheon.Storage.S3.csproj" />
+  <Project Path="Pantheon.Storage.AzureBlob/Pantheon.Storage.AzureBlob.csproj" />
+  <Project Path="Pantheon.Storage.Tests/Pantheon.Storage.Tests.csproj" />
 </Solution>

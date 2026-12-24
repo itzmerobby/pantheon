@@ -1,6 +1,7 @@
 # Pantheon.Mail.Smtp
 
-`Pantheon.Mail.Smtp` adds an SMTP provider to `Pantheon.Mail`.
+`Pantheon.Mail.Smtp` registers an SMTP `IEmailProvider` for
+`Pantheon.Mail.Composite` to compose into `IMailSender`.
 
 ```shell
 dotnet add package Pantheon.Mail.Smtp

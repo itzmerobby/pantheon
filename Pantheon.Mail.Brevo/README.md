@@ -1,7 +1,8 @@
 # Pantheon.Mail.Brevo
 
-`Pantheon.Mail.Brevo` adds one or more Brevo transactional email providers to
-`IMailSender` composition in `Pantheon.Mail`.
+`Pantheon.Mail.Brevo` registers one or more Brevo transactional email providers
+as `IEmailProvider` services for `Pantheon.Mail.Composite` to compose into
+`IMailSender`.
 
 ```shell
 dotnet add package Pantheon.Mail.Brevo

@@ -103,7 +103,8 @@ Host column values: **Contracts** (no module class), **Generic** (`IApplication`
 
 | Package | Skill | Key types | Host | Purpose |
 | --- | --- | --- | --- | --- |
-| `Pantheon.Mail` | [library-ref-pantheon-mail](../library-ref-pantheon-mail/SKILL.md) | `IEmailProvider`, `IMailSender`, `EmailMessage`, `SendResult`, `MailModule` | Generic | Provider-neutral mail contracts, ordered failover, fake provider, and quota decorator. |
+| `Pantheon.Mail` | [library-ref-pantheon-mail](../library-ref-pantheon-mail/SKILL.md) | `IEmailProvider`, `IMailSender`, `EmailMessage`, `SendResult`, `MailModule` | Generic | Provider-neutral mail contracts, fake provider, and quota decorator. |
+| `Pantheon.Mail.Composite` | [library-ref-pantheon-mail-composite](../library-ref-pantheon-mail-composite/SKILL.md) | `CompositeEmailProvider`, `CompositeMailModule` | Generic | Discovers `IEmailProvider` services via `GetServices` and registers `IMailSender`. |
 | `Pantheon.Mail.Brevo` | [library-ref-pantheon-mail-brevo](../library-ref-pantheon-mail-brevo/SKILL.md) | `BrevoMailModule`, `BrevoMailFluentConfiguration`, `BrevoEmailProvider` | Generic | Registers one or more Brevo transactional email providers. |
 | `Pantheon.Mail.Smtp` | [library-ref-pantheon-mail-smtp](../library-ref-pantheon-mail-smtp/SKILL.md) | `SmtpMailModule`, `SmtpMailFluentConfiguration`, `SmtpEmailProvider` | Generic | Sends email to a configurable SMTP server; environment checks are left to the application. |
 | `Pantheon.Mail.Resend` | [library-ref-pantheon-mail-resend](../library-ref-pantheon-mail-resend/SKILL.md) | `ResendMailModule`, `ResendMailFluentConfiguration`, `ResendEmailProvider` | Generic | Registers one or more Resend email providers. |
@@ -130,9 +131,10 @@ Pantheon.Common
               ├── Pantheon.Caching.Redis
               └── Pantheon.Caching.Hybrid
         └── Pantheon.Mail
+              ├── Pantheon.Mail.Composite
               ├── Pantheon.Mail.Brevo
               ├── Pantheon.Mail.Smtp
-              └── Pantheon.Mail.Resend
+              ├── Pantheon.Mail.Resend
               ├── Pantheon.Mail.DataQuotaStore
               └── Pantheon.AspNet.Identity.MailIntegration (+ Pantheon.AspNet.Identity)
 ```
@@ -163,8 +165,8 @@ await application.RunAsync();
 - **Order-sensitive module pairs:**
   - `InMemoryCachingModule` (`ILocalCache`) and `RedisCachingModule` (`IExternalCache`) **must** be registered before `HybridCachingModule`. This is enforced by a DI registration check (`InvalidOperationException`), not `Dependencies`.
   - `IdentityModule<TUser>` **must** be registered with `IdentityEntityFrameworkModule<TUser, TDbContext>` (declared in `Dependencies`), and `TDbContext` must already be registered in DI. Register auth-dependent middleware and routes **after** `IdentityModule<TUser>`.
-  - `MailModule` **must** be registered before `BrevoMailModule`, `SmtpMailModule`, or `ResendMailModule`; provider modules declare this dependency. Their registered providers are tried in module/configuration order; only `Unavailable` and `Unknown` results fail over. `SmtpMailModule` does not guard registration by environment; the application owns that condition.
-  - `IdentityMailIntegrationModule<TUser>` requires both `IdentityModule<TUser>` and `MailModule`. `DataQuotaStoreModule` requires `MailModule` and a `DataQuotaDbContext` already registered through the application's chosen relational database module.
+  - `MailModule` **must** be registered before `BrevoMailModule`, `SmtpMailModule`, or `ResendMailModule`; provider modules declare this dependency. `MailModule` registers no services; `CompositeMailModule` (from `Pantheon.Mail.Composite`, declaring `typeof(MailModule)`) discovers registered providers via `GetServices<IEmailProvider>()` and registers scoped `IMailSender`. Providers are tried in service registration order; only `Unavailable` and `Unknown` results fail over. `SmtpMailModule` does not guard registration by environment; the application owns that condition.
+  - `IdentityMailIntegrationModule<TUser>` requires both `IdentityModule<TUser>` and `MailModule`, and resolves `IMailSender` supplied by `CompositeMailModule` or a custom registration. `DataQuotaStoreModule` requires `MailModule` and a `DataQuotaDbContext` already registered through the application's chosen relational database module.
 - **Host path differences in Sentry modules:**
   - `SentryLoggingModule`: `UseDsn` and `ConfigureAspNetCore` apply **only** on the `ModularWebApplicationBuilder` path; the generic `IApplication` path only invokes `ConfigureLogging`.
   - `SentryErrorReportingModule`: `UseDsn` and `Configure` apply on both paths; `ConfigureAspNetCore` applies **only** on the `ModularWebApplicationBuilder` path.

@@ -1,7 +1,8 @@
 # Pantheon.Mail.Resend
 
-`Pantheon.Mail.Resend` adds one or more Resend email providers to `IMailSender`
-composition in `Pantheon.Mail`.
+`Pantheon.Mail.Resend` registers one or more Resend email providers as
+`IEmailProvider` services for `Pantheon.Mail.Composite` to compose into
+`IMailSender`.
 
 ```shell
 dotnet add package Pantheon.Mail.Resend

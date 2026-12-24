@@ -45,8 +45,9 @@ public sealed class IdentityMailSender<TUser> :
 
 The integration module depends on the exact `IdentityModule<TUser>` and
 `MailModule` types. Register both modules before
-`IdentityMailIntegrationModule<TUser>`. It registers one scoped adapter instance
-for both Identity sender interfaces.
+`IdentityMailIntegrationModule<TUser>`, along with an `IMailSender` registration
+such as `CompositeMailModule` from `Pantheon.Mail.Composite`. It registers one
+scoped adapter instance for both Identity sender interfaces.
 
 ## Behavior
 

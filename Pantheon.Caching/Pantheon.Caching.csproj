@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Pantheon.Caching</PackageId>
-    <Version>1.0.9</Version>
+    <Version>1.0.11</Version>
     <Authors>itzmerobby</Authors>
     <Description>Shared Microsoft.Extensions.Caching abstractions for Pantheon cache providers.</Description>
     <PackageTags>caching;distributed-cache;modularity</PackageTags>

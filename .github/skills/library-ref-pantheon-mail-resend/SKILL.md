@@ -68,5 +68,6 @@ provider and declares `typeof(MailModule)` as its dependency.
 - Caller-requested cancellation is rethrown. Provider response messages are
   used only to classify invalid API keys and are never returned verbatim.
 
-Register `MailModule` first, then `ResendMailModule`. Keep API keys in a secret
-store and use a sender address verified with Resend.
+Register `MailModule` first, then `ResendMailModule`, and add
+`CompositeMailModule` from `Pantheon.Mail.Composite` to expose `IMailSender`.
+Keep API keys in a secret store and use a sender address verified with Resend.

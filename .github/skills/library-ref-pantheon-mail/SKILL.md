@@ -5,9 +5,9 @@ description: User's guide on using the Pantheon.Mail NuGet package. Use when wor
 
 # Pantheon.Mail
 
-`Pantheon.Mail` defines provider-neutral email contracts, ordered failover,
-quota decoration, a fake provider, and `MailModule`. It targets `net10.0` and
-depends on `Pantheon` and `Microsoft.Extensions.Logging.Abstractions` `10.0.15`.
+`Pantheon.Mail` defines provider-neutral email contracts, `MailModule`, quota
+decoration, and a fake provider. It targets `net10.0` and depends on `Pantheon`
+and `Microsoft.Extensions.Logging.Abstractions` `10.0.15`.
 
 ```shell
 dotnet add package Pantheon.Mail
@@ -42,12 +42,6 @@ public sealed class MailModule :
     public void ConfigureApplication(IApplication app);
 }
 
-public sealed class CompositeEmailProvider : IMailSender
-{
-    public CompositeEmailProvider(IEnumerable<IEmailProvider> providers);
-    public Task<SendResult> SendAsync(EmailMessage message, CancellationToken cancellationToken = default);
-}
-
 public interface IEmailQuotaStore
 {
     Task<bool> TryReserveAsync(
@@ -80,16 +74,13 @@ public sealed class FakeEmailProvider : IEmailProvider
 }
 ```
 
-`MailModule` registers a scoped `IMailSender` backed by `CompositeEmailProvider`.
-Its dependencies are empty. Provider modules register individual
-`IEmailProvider` services and must follow `MailModule`.
+`MailModule` has no dependencies and registers no services; it marks mail support
+for provider modules. `CompositeEmailProvider` and `IMailSender` registration
+live in `Pantheon.Mail.Composite`. Provider modules register individual
+`IEmailProvider` services and declare `typeof(MailModule)` as their dependency.
 
-## Failover and quota behavior
+## Quota and fake provider behavior
 
-- Providers are tried in their registration order with the original message.
-- `Sent` and `Rejected` stop processing. `Unavailable` and `Unknown` continue.
-- If no providers are registered, the result is `Unavailable` with detail
-  `No email providers configured`.
 - `QuotaEmailProvider` asks the application-supplied store to reserve before
   forwarding. A denied reservation returns `Unavailable` with detail
   `Quota exhausted`; reservations are not released on send failure.
@@ -98,8 +89,10 @@ Its dependencies are empty. Provider modules register individual
 
 ## Composition
 
-Register `MailModule` before provider modules. See
-`library-ref-pantheon-mail-brevo` and `library-ref-pantheon-mail-resend` for
+Register `MailModule` and provider modules, then register `CompositeMailModule`
+from `library-ref-pantheon-mail-composite` to compose providers into
+`IMailSender`. See `library-ref-pantheon-mail-brevo`,
+`library-ref-pantheon-mail-smtp`, and `library-ref-pantheon-mail-resend` for
 provider configuration, `library-ref-pantheon-mail-data-quota-store` for the
 relational EF Core quota store, and
 `library-ref-pantheon-aspnet-identity-mail-integration` for the Identity sender

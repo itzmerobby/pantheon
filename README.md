@@ -20,12 +20,18 @@
 | [Pantheon.Logging.Sentry](Pantheon.Logging.Sentry/README.md) | Sentry logging and ASP.NET Core SDK integration. |
 | [Pantheon.ErrorReporting](Pantheon.ErrorReporting/README.md) | Provider-neutral error reporting contracts and no-op implementation. |
 | [Pantheon.ErrorReporting.Sentry](Pantheon.ErrorReporting.Sentry/README.md) | Sentry error reporting provider and ASP.NET Core integration. |
-| [Pantheon.Mail](Pantheon.Mail/README.md) | Provider-neutral email contracts, ordered failover, quota decoration, and sender module. |
+| [Pantheon.Mail](Pantheon.Mail/README.md) | Provider-neutral email contracts, `MailModule`, quota decoration, and fake provider. |
+| [Pantheon.Mail.Composite](Pantheon.Mail.Composite/README.md) | Composite email provider and dedicated module registering `IMailSender`. |
 | [Pantheon.Mail.Brevo](Pantheon.Mail.Brevo/README.md) | Brevo transactional email provider module. |
 | [Pantheon.Mail.Smtp](Pantheon.Mail.Smtp/README.md) | Generic SMTP email provider, suitable for Mailpit in development. |
 | [Pantheon.Mail.Resend](Pantheon.Mail.Resend/README.md) | Resend email provider module. |
 | [Pantheon.AspNet.Identity.MailIntegration](Pantheon.AspNet.Identity.MailIntegration/README.md) | ASP.NET Core Identity sender adapter for Pantheon.Mail. |
 | [Pantheon.Mail.DataQuotaStore](Pantheon.Mail.DataQuotaStore/README.md) | EF Core relational persistent email quota store. |
+| [Pantheon.Storage](Pantheon.Storage/README.md) | Provider-neutral blob storage contracts, `StorageModule`, key validation, and fake provider. |
+| [Pantheon.Storage.Composite](Pantheon.Storage.Composite/README.md) | Composite blob storage provider and dedicated module registering `IBlobStorage`. |
+| [Pantheon.Storage.Local](Pantheon.Storage.Local/README.md) | Local filesystem blob storage provider module. |
+| [Pantheon.Storage.S3](Pantheon.Storage.S3/README.md) | S3-compatible blob storage provider module. |
+| [Pantheon.Storage.AzureBlob](Pantheon.Storage.AzureBlob/README.md) | Azure Blob Storage provider module. |
 
 # Maintainer guide
 

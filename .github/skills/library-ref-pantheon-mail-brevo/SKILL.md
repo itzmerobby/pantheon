@@ -69,5 +69,6 @@ provider and declares `typeof(MailModule)` as its dependency.
 - Caller-requested cancellation is rethrown. Response bodies are inspected
   only for a provider error code and are not returned verbatim.
 
-Register `MailModule` first, then `BrevoMailModule`. Keep API keys in a secret
-store and use a sender address verified with Brevo.
+Register `MailModule` first, then `BrevoMailModule`, and add
+`CompositeMailModule` from `Pantheon.Mail.Composite` to expose `IMailSender`.
+Keep API keys in a secret store and use a sender address verified with Brevo.

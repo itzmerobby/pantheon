@@ -7,8 +7,9 @@ to ASP.NET Core Identity's generic and non-generic email sender interfaces.
 dotnet add package Pantheon.AspNet.Identity.MailIntegration
 ```
 
-Register `MailModule`, an email provider module, `IdentityModule<TUser>`, and
-then `IdentityMailIntegrationModule<TUser>`:
+Register `MailModule`, an email provider module, `CompositeMailModule` from
+`Pantheon.Mail.Composite`, `IdentityModule<TUser>`, and then
+`IdentityMailIntegrationModule<TUser>`:
 
 ```csharp
 using Microsoft.AspNetCore.Identity;
@@ -17,6 +18,7 @@ using Pantheon.AspNet;
 using Pantheon.AspNet.Identity;
 using Pantheon.AspNet.Identity.MailIntegration;
 using Pantheon.Mail;
+using Pantheon.Mail.Composite;
 using Pantheon.Mail.Resend;
 
 var builder = ModularWebApplication.CreateBuilder(args);
@@ -26,6 +28,7 @@ var application =
 application.AddModule<MailModule>();
 application.AddModule<ResendMailModule, ResendMailFluentConfiguration>(
     configuration => configuration.AddProvider(apiKey, "noreply@example.com"));
+application.AddModule<CompositeMailModule>();
 application.AddModule<IdentityModule<AppUser>>();
 application.AddModule<IdentityMailIntegrationModule<AppUser>>();
 
